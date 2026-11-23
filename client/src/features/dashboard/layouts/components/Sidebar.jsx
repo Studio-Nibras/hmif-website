@@ -83,6 +83,20 @@ export default function Sidebar({
 
         <Button
           type="button"
+          onClick={() => onNavigate("activity-log")}
+          variant="ghost"
+          className={`flex shrink-0 items-center justify-start gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold transition ${
+            activeSection === "activity-log"
+              ? "bg-hmif-teal text-white"
+              : "text-slate-500 hover:bg-slate-50 hover:text-hmif-teal"
+          }`}
+        >
+          <span className="grid size-6 place-items-center text-lg">◷</span>
+          Activity Log
+        </Button>
+
+        <Button
+          type="button"
           onClick={() => onNavigate("settings")}
           variant="ghost"
           className={`flex shrink-0 items-center justify-start gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold transition ${

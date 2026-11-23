@@ -15,6 +15,7 @@ const organizationRoutes = require("./features/organization/organization.routes"
 const publicOrganizationRoutes = require("./features/organization/publicOrganization.routes");
 const settingsRoutes = require("./features/settings/settings.routes");
 const publicSettingsRoutes = require("./features/settings/publicSettings.routes");
+const activityLogRoutes = require("./features/activity-log/activityLog.routes");
 
 if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET is required");
@@ -61,6 +62,7 @@ app.use("/api/admin/overview", overviewRoutes);
 app.use("/api/admin/programs", programsRoutes);
 app.use("/api/admin/organization", organizationRoutes);
 app.use("/api/admin/settings", settingsRoutes);
+app.use("/api/admin/activity-logs", activityLogRoutes);
 
 app.use(errorHandler);
 

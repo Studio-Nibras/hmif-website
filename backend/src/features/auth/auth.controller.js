@@ -1,4 +1,22 @@
 const { authenticateAdmin } = require("./auth.service");
+const { createActivityLog } = require("../activity-log/activityLog.service");
+
+async function recordAuthActivity({ admin, action }) {
+  try {
+    await createActivityLog({
+      adminId: admin.id,
+      action,
+      entityType: "admin",
+      entityId: admin.id,
+      metadata: {
+        email: admin.email,
+      },
+    });
+  } catch (error) {
+    // Kegagalan pencatatan log tidak boleh menggagalkan proses autentikasi.
+    console.error("Failed to record authentication activity:", error);
+  }
+}
 
 async function login(req, res, next) {
   try {
@@ -33,10 +51,15 @@ async function login(req, res, next) {
 
       req.session.admin = admin;
 
-      req.session.save((saveError) => {
+      req.session.save(async (saveError) => {
         if (saveError) {
           return next(saveError);
         }
+
+        await recordAuthActivity({
+          admin,
+          action: "auth.login",
+        });
 
         return res.json({
           success: true,
@@ -74,7 +97,9 @@ function logout(req, res, next) {
     });
   }
 
-  req.session.destroy((error) => {
+  const admin = req.session.admin;
+
+  req.session.destroy(async (error) => {
     if (error) {
       return next(error);
     }
@@ -85,6 +110,13 @@ function logout(req, res, next) {
       sameSite: "lax",
       path: "/",
     });
+
+    if (admin) {
+      await recordAuthActivity({
+        admin,
+        action: "auth.logout",
+      });
+    }
 
     return res.json({
       success: true,

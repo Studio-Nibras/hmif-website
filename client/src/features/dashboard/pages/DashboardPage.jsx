@@ -11,6 +11,7 @@ import DashboardPlaceholder from "../components/DashboardPlaceholder";
 import ProgramsPage from "../programs/pages/ProgramsPage";
 import OrganizationPage from "../organization/pages/OrganizationPage";
 import SettingsPage from "../settings/pages/SettingsPage";
+import ActivityLogPage from "../activity-log/pages/ActivityLogPage";
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -56,7 +57,11 @@ export default function DashboardPage() {
 
   const pageTitle =
     activeItem?.label ||
-    (activeSection === "settings" ? "Pengaturan Website" : "Dashboard");
+    (activeSection === "settings"
+      ? "Pengaturan Website"
+      : activeSection === "activity-log"
+        ? "Activity Log"
+        : "Dashboard");
 
   return (
     <AdminLayout
@@ -77,6 +82,8 @@ export default function DashboardPage() {
         <ProgramsPage />
       ) : activeSection === "organization" ? (
         <OrganizationPage />
+      ) : activeSection === "activity-log" ? (
+        <ActivityLogPage />
       ) : activeSection === "settings" ? (
         <SettingsPage />
       ) : (

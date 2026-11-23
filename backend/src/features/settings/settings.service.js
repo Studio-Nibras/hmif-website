@@ -1,4 +1,5 @@
 const pool = require("../../config/database");
+const { createActivityLog } = require("../activity-log/activityLog.service");
 
 const DEFAULT_SETTINGS = {
   homepage: {
@@ -93,19 +94,18 @@ async function updateSettings(data, adminId) {
       );
     }
 
-    await connection.execute(
-      `INSERT INTO activity_logs
-       (admin_id, action, entity_type, entity_id, metadata)
-       VALUES (?, ?, ?, NULL, ?)`,
-      [
-        adminId,
-        "settings.update",
-        "website_settings",
-        JSON.stringify({ groups: Object.keys(data) }),
-      ],
-    );
+    await createActivityLog({
+      adminId,
+      action: "settings.update",
+      entityType: "website_settings",
+      metadata: {
+        groups: Object.keys(data),
+      },
+      executor: connection,
+    });
 
     await connection.commit();
+
     return getAllSettings();
   } catch (error) {
     await connection.rollback();
