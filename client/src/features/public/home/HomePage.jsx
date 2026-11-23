@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { getPublicNews } from "../news/publicNewsService";
+import { getPublicPrograms } from "../programs/programsService";
+import { getPublicOrganization } from "../organization/organizationService";
+import usePublicSettings from "../settings/usePublicSettings";
 import HeroSection from "./components/HeroSection";
 import StatisticsSection from "./components/StatisticsSection";
 import AboutSection from "./components/AboutSection";
@@ -8,10 +11,19 @@ import NewsSection from "./components/NewsSection";
 import ContactSection from "./components/ContactSection";
 
 export default function HomePage() {
+  const { settings } = usePublicSettings();
+
   const [articles, setArticles] = useState([]);
-  const [articleCount, setArticleCount] = useState(0);
+  const [articleCount, setArticleCount] = useState(null);
   const [loadingNews, setLoadingNews] = useState(true);
   const [newsError, setNewsError] = useState("");
+
+  const [statistics, setStatistics] = useState({
+    memberCount: null,
+    programCount: null,
+  });
+
+  const [featuredMembers, setFeaturedMembers] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -19,8 +31,9 @@ export default function HomePage() {
     getPublicNews(1, 3)
       .then((result) => {
         if (!active) return;
+
         setArticles(result.articles || []);
-        setArticleCount(result.pagination?.total || 0);
+        setArticleCount(result.pagination?.total ?? null);
       })
       .catch(() => {
         if (active) setNewsError("Berita terbaru belum dapat dimuat.");
@@ -34,17 +47,66 @@ export default function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+
+    Promise.allSettled([getPublicOrganization(), getPublicPrograms(1, 1)]).then(
+      ([organizationResult, programResult]) => {
+        if (!active) return;
+
+        const members =
+          organizationResult.status === "fulfilled"
+            ? organizationResult.value.members || []
+            : [];
+
+        setStatistics({
+          memberCount:
+            organizationResult.status === "fulfilled" ? members.length : null,
+          programCount:
+            programResult.status === "fulfilled"
+              ? (programResult.value.pagination?.total ?? null)
+              : null,
+        });
+
+        setFeaturedMembers(
+          members.filter((member) => member.photo_url).slice(0, 4),
+        );
+      },
+    );
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
-      <HeroSection articleCount={articleCount} />
-      <StatisticsSection articleCount={articleCount} />
-      <AboutSection />
+      <HeroSection
+        articleCount={articleCount ?? 0}
+        settings={settings?.homepage}
+        members={featuredMembers}
+      />
+
+      <StatisticsSection
+        memberCount={statistics.memberCount}
+        programCount={statistics.programCount}
+        articleCount={articleCount}
+        articleLoading={loadingNews}
+      />
+
+      <AboutSection
+        settings={settings?.about}
+        shortProfile={settings?.homepage?.short_profile}
+      />
+
       <ProgramsSection />
+
       <NewsSection
         articles={articles}
         loading={loadingNews}
         error={newsError}
       />
+
       <ContactSection />
     </>
   );
