@@ -98,7 +98,33 @@ async function getPublishedProgramBySlug(slug) {
   return program;
 }
 
+async function getProgramDocumentation(limit = 6) {
+  const [articles] = await pool.execute(
+    `SELECT DISTINCT
+       a.id,
+       a.title,
+       a.slug,
+       a.excerpt,
+       a.cover_image,
+       a.published_at,
+       c.name AS category_name
+     FROM program_news pn
+     JOIN news_articles a ON a.id = pn.article_id
+     JOIN news_categories c ON c.id = a.category_id
+     JOIN programs p ON p.id = pn.program_id
+     WHERE a.status = 'published'
+       AND a.published_at IS NOT NULL
+       AND p.publication_status = 'published'
+     ORDER BY a.published_at DESC, a.id DESC
+     LIMIT ?`,
+    [limit],
+  );
+
+  return articles;
+}
+
 module.exports = {
   getPublishedPrograms,
   getPublishedProgramBySlug,
+  getProgramDocumentation,
 };

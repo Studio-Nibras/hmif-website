@@ -68,6 +68,35 @@ const SETTINGS_GROUPS = [
     ],
   },
   {
+    key: "programs",
+    title: "Halaman Program Kerja",
+    description: "Kelola pengantar dan informasi daftar program kerja.",
+    fields: [
+      {
+        key: "intro_title",
+        label: "Judul Pengantar",
+        maxLength: 200,
+      },
+      {
+        key: "intro_description",
+        label: "Deskripsi Pengantar",
+        multiline: true,
+        maxLength: 2000,
+      },
+      {
+        key: "list_title",
+        label: "Judul Daftar Program",
+        maxLength: 200,
+      },
+      {
+        key: "list_description",
+        label: "Deskripsi Daftar Program",
+        multiline: true,
+        maxLength: 2000,
+      },
+    ],
+  },
+  {
     key: "contact",
     title: "Informasi Kontak",
     description: "Masukkan informasi kontak resmi HMIF.",

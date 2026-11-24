@@ -20,6 +20,14 @@ const DEFAULT_SETTINGS = {
     vision: "",
     mission: "",
   },
+  programs: {
+    intro_title: "Program Kerja HMIF",
+    intro_description:
+      "Berbagai program kerja dirancang sebagai ruang kolaborasi, pembelajaran, dan pengembangan potensi mahasiswa Informatika.",
+    list_title: "Daftar program kerja",
+    list_description:
+      "Informasi program kerja yang telah dipublikasikan secara resmi oleh HMIF UNIBA Surakarta.",
+  },
   contact: {
     email: "",
     phone: "",

@@ -16,6 +16,8 @@ const publicOrganizationRoutes = require("./features/organization/publicOrganiza
 const settingsRoutes = require("./features/settings/settings.routes");
 const publicSettingsRoutes = require("./features/settings/publicSettings.routes");
 const activityLogRoutes = require("./features/activity-log/activityLog.routes");
+const programPageContentRoutes = require("./features/program-page-content/programPageContent.routes");
+const publicProgramPageContentRoutes = require("./features/program-page-content/publicProgramPageContent.routes");
 
 if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET is required");
@@ -53,12 +55,14 @@ app.get("/api/health", async (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/news", publicNewsRoutes);
+app.use("/api/programs/page-content", publicProgramPageContentRoutes);
 app.use("/api/programs", publicProgramsRoutes);
 app.use("/api/organization", publicOrganizationRoutes);
 app.use("/api/settings", publicSettingsRoutes);
 
 app.use("/api/admin/news", newsRoutes);
 app.use("/api/admin/overview", overviewRoutes);
+app.use("/api/admin/program-page-content", programPageContentRoutes);
 app.use("/api/admin/programs", programsRoutes);
 app.use("/api/admin/organization", organizationRoutes);
 app.use("/api/admin/settings", settingsRoutes);

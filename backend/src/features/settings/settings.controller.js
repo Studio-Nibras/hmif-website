@@ -10,6 +10,7 @@ async function getPublicSettings(req, res, next) {
       settings: {
         homepage: settings.homepage,
         about: settings.about,
+        programs: settings.programs,
         contact: settings.contact,
         social: settings.social,
         footer: settings.footer,

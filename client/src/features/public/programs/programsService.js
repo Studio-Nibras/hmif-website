@@ -7,3 +7,11 @@ export function getPublicPrograms(page = 1, limit = 9) {
 export function getPublicProgramBySlug(slug) {
   return apiRequest(`/programs/${encodeURIComponent(slug)}`);
 }
+
+export function getPublicProgramPageContent() {
+  return apiRequest("/programs/page-content");
+}
+
+export function getPublicProgramDocumentation(limit = 6) {
+  return apiRequest(`/programs/documentation?limit=${limit}`);
+}

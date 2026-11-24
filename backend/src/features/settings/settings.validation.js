@@ -14,6 +14,12 @@ const SETTINGS_SCHEMA = {
     vision: { type: "string", max: 2000 },
     mission: { type: "string", max: 3000 },
   },
+  programs: {
+    intro_title: { type: "string", max: 200 },
+    intro_description: { type: "string", max: 2000 },
+    list_title: { type: "string", max: 200 },
+    list_description: { type: "string", max: 2000 },
+  },
   contact: {
     email: { type: "email", max: 254 },
     phone: { type: "string", max: 50 },

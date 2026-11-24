@@ -45,7 +45,26 @@ async function getProgramBySlug(req, res, next) {
   }
 }
 
+async function getProgramDocumentation(req, res, next) {
+  try {
+    const limit = Math.min(
+      12,
+      Math.max(1, Number.parseInt(req.query.limit, 10) || 6),
+    );
+
+    const articles = await publicProgramsService.getProgramDocumentation(limit);
+
+    return res.json({
+      success: true,
+      articles,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getPrograms,
   getProgramBySlug,
+  getProgramDocumentation,
 };
