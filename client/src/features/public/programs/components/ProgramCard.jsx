@@ -27,7 +27,7 @@ export default function ProgramCard({ program }) {
         className="block"
         aria-label={`Lihat program ${program.name}`}
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-hmif-navy">
+        <div className="relative aspect-[16/9] overflow-hidden bg-hmif-navy">
           {program.cover_image ? (
             <img
               src={program.cover_image}
@@ -47,7 +47,7 @@ export default function ProgramCard({ program }) {
 
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hmif-navy/65 via-transparent to-hmif-navy/10" />
 
-          <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
             <Badge
               className={`border-0 px-3 py-1.5 font-bold shadow-sm backdrop-blur-sm ${
                 statusStyles[program.status] || "bg-white/95 text-hmif-teal"
@@ -69,7 +69,7 @@ export default function ProgramCard({ program }) {
           </div>
         </div>
 
-        <div className="p-6 sm:p-7">
+        <div className="p-5 sm:p-6">
           <div className="flex min-h-5 items-center justify-between gap-3">
             {program.division_name ? (
               <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-hmif-teal">
@@ -86,15 +86,15 @@ export default function ProgramCard({ program }) {
             </span>
           </div>
 
-          <h2 className="mt-4 line-clamp-2 font-heading text-xl font-extrabold leading-snug text-hmif-navy transition group-hover:text-hmif-teal sm:text-2xl">
+          <h2 className="mt-3 line-clamp-2 font-heading text-lg font-extrabold leading-snug text-hmif-navy transition group-hover:text-hmif-teal sm:text-xl">
             {program.name}
           </h2>
 
-          <p className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-7 text-slate-500">
+          <p className="mt-2 line-clamp-2 min-h-[3.5rem] text-sm leading-7 text-slate-500">
             {program.description || "Informasi program kerja HMIF."}
           </p>
 
-          <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-100 pt-5">
+          <div className="mt-4 flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
             <span className="text-xs font-semibold text-slate-400">
               Selengkapnya
             </span>
