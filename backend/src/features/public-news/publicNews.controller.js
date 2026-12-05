@@ -9,9 +9,18 @@ async function getNews(req, res, next) {
       Math.max(1, Number.parseInt(req.query.limit, 10) || 9),
     );
 
+    const category =
+      typeof req.query.category === "string" && req.query.category.trim()
+        ? req.query.category.trim()
+        : null;
+
+    const excludeFeatured = req.query.exclude_featured === "1";
+
     const { articles, total } = await publicNewsService.getPublishedNews({
       page,
       limit,
+      category,
+      excludeFeatured,
     });
 
     res.json({
@@ -23,6 +32,35 @@ async function getNews(req, res, next) {
         total,
         totalPages: Math.ceil(total / limit),
       },
+      filters: {
+        category,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function getCategories(req, res, next) {
+  try {
+    const categories = await publicNewsService.getPublishedNewsCategories();
+
+    res.json({
+      success: true,
+      categories,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function getFeaturedNews(req, res, next) {
+  try {
+    const articles = await publicNewsService.getFeaturedNews();
+
+    res.json({
+      success: true,
+      articles,
     });
   } catch (error) {
     next(error);
@@ -53,5 +91,7 @@ async function getNewsBySlug(req, res, next) {
 
 module.exports = {
   getNews,
+  getCategories,
+  getFeaturedNews,
   getNewsBySlug,
 };

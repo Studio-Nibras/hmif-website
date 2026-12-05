@@ -2,85 +2,32 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Badge, Card, Loading } from "../../../components/ui";
 import { getPublicNewsBySlug } from "./publicNewsService";
+import NewsSidebar from "./components/NewsSidebar";
 
 function formatDate(value) {
   if (!value) return "Tanggal tidak tersedia";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Tanggal tidak tersedia";
+  }
 
   return new Intl.DateTimeFormat("id-ID", {
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date(value));
-}
-
-function RelatedProgramCard({ program }) {
-  const statusLabels = {
-    planned: "Direncanakan",
-    ongoing: "Sedang Berjalan",
-    completed: "Selesai",
-  };
-
-  return (
-    <Card
-      as="article"
-      padding="none"
-      className="group overflow-hidden rounded-2xl border-slate-200/80 transition hover:-translate-y-1 hover:shadow-lg"
-    >
-      <Link
-        to={`/program-kerja/${encodeURIComponent(program.slug)}`}
-        className="block"
-      >
-        {program.cover_image ? (
-          <div className="aspect-[16/9] overflow-hidden bg-hmif-surface">
-            <img
-              src={program.cover_image}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-          </div>
-        ) : (
-          <div className="grid aspect-[16/9] place-items-center bg-gradient-to-br from-hmif-teal to-hmif-navy">
-            <span className="font-heading text-4xl font-extrabold text-white/80">
-              H
-            </span>
-          </div>
-        )}
-
-        <div className="p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            {program.status && (
-              <Badge className="bg-hmif-surface font-bold text-hmif-teal">
-                {statusLabels[program.status] || program.status}
-              </Badge>
-            )}
-
-            {program.period && (
-              <span className="text-xs font-semibold text-slate-400">
-                {program.period}
-              </span>
-            )}
-          </div>
-
-          <h3 className="mt-3 line-clamp-2 font-heading text-base font-extrabold text-hmif-navy transition group-hover:text-hmif-teal">
-            {program.name}
-          </h3>
-
-          <span className="mt-4 inline-flex text-sm font-extrabold text-hmif-teal">
-            Lihat program →
-          </span>
-        </div>
-      </Link>
-    </Card>
-  );
+  }).format(date);
 }
 
 export default function PublicNewsDetailPage() {
   const { slug } = useParams();
+
   const [article, setArticle] = useState(null);
   const [loadedSlug, setLoadedSlug] = useState(null);
-  const loading = loadedSlug !== slug;
   const [error, setError] = useState("");
+
+  const loading = loadedSlug !== slug;
 
   useEffect(() => {
     let active = true;
@@ -112,9 +59,9 @@ export default function PublicNewsDetailPage() {
 
   return (
     <main className="min-h-screen bg-hmif-surface">
-      <section className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
         {loading ? (
-          <Card className="grid min-h-64 place-items-center rounded-3xl">
+          <Card className="grid min-h-80 place-items-center rounded-3xl">
             <Loading label="Memuat artikel..." />
           </Card>
         ) : error ? (
@@ -122,7 +69,9 @@ export default function PublicNewsDetailPage() {
             <h1 className="font-heading text-2xl font-extrabold text-hmif-navy">
               Artikel tidak tersedia
             </h1>
+
             <p className="mt-3 text-sm leading-7 text-slate-500">{error}</p>
+
             <Link
               to="/berita"
               className="mt-6 inline-flex rounded-xl bg-hmif-teal px-5 py-3 text-sm font-bold text-white transition hover:bg-hmif-teal-dark"
@@ -132,87 +81,118 @@ export default function PublicNewsDetailPage() {
           </Card>
         ) : article ? (
           <>
-            <Card
-              as="article"
-              padding="none"
-              className="overflow-hidden rounded-3xl border-slate-200/80"
-            >
-              <div className="px-6 pb-7 pt-8 sm:px-10 sm:pt-10">
-                <Link
-                  to="/berita"
-                  className="text-sm font-bold text-hmif-teal hover:underline"
+            <div className="mb-7">
+              <Link
+                to="/berita"
+                className="inline-flex items-center gap-2 text-sm font-bold text-hmif-teal transition hover:text-hmif-teal-dark"
+              >
+                <span aria-hidden="true">←</span>
+                Kembali ke berita
+              </Link>
+            </div>
+
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-10">
+              {/* Main article */}
+              <article className="min-w-0">
+                <div className="mb-6">
+                  <nav
+                    aria-label="Breadcrumb"
+                    className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400"
+                  >
+                    <Link to="/" className="transition hover:text-hmif-teal">
+                      Beranda
+                    </Link>
+
+                    <span>/</span>
+
+                    <Link
+                      to="/berita"
+                      className="transition hover:text-hmif-teal"
+                    >
+                      Berita
+                    </Link>
+
+                    <span>/</span>
+
+                    <span className="font-bold text-hmif-navy">
+                      {article.category_name}
+                    </span>
+                  </nav>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Badge className="bg-hmif-teal/10 font-extrabold text-hmif-teal">
+                      {article.category_name}
+                    </Badge>
+
+                    <span className="text-xs font-medium text-slate-400">
+                      {formatDate(article.published_at)}
+                    </span>
+                  </div>
+
+                  <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-hmif-navy sm:text-4xl lg:text-[2.75rem]">
+                    {article.title}
+                  </h1>
+
+                  {article.excerpt && (
+                    <p className="mt-5 text-base leading-8 text-slate-500 sm:text-lg">
+                      {article.excerpt}
+                    </p>
+                  )}
+
+                  {article.author_name && (
+                    <div className="mt-6 flex items-center gap-3">
+                      <div className="grid h-10 w-10 place-items-center rounded-full bg-hmif-teal/10 font-heading font-extrabold text-hmif-teal">
+                        {article.author_name.charAt(0).toUpperCase()}
+                      </div>
+
+                      <div>
+                        <p className="text-xs text-slate-400">Ditulis oleh</p>
+
+                        <p className="text-sm font-bold text-hmif-navy">
+                          {article.author_name}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Cover image stays in the left column */}
+                {article.cover_image && (
+                  <div className="mb-8 aspect-[16/9] overflow-hidden rounded-2xl bg-hmif-surface shadow-sm sm:rounded-3xl">
+                    <img
+                      src={article.cover_image}
+                      alt={article.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* Article content */}
+                <Card
+                  as="section"
+                  className="rounded-2xl border-slate-200/80 p-6 sm:rounded-3xl sm:p-9"
                 >
-                  ← Kembali ke berita
-                </Link>
+                  <div className="whitespace-pre-wrap break-words text-sm leading-8 text-slate-600 sm:text-base sm:leading-9">
+                    {article.content || "Konten artikel belum tersedia."}
+                  </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3 text-xs">
-                  <Badge className="bg-hmif-surface font-extrabold text-hmif-teal">
-                    {article.category_name}
-                  </Badge>
-                  <span className="text-slate-400">
-                    {formatDate(article.published_at)}
-                  </span>
-                </div>
+                  <div className="mt-9 border-t border-slate-100 pt-6">
+                    <Link
+                      to="/berita"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-hmif-teal transition hover:text-hmif-teal-dark"
+                    >
+                      ← Jelajahi berita lainnya
+                    </Link>
+                  </div>
+                </Card>
+              </article>
 
-                <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-hmif-navy sm:text-4xl">
-                  {article.title}
-                </h1>
-
-                {article.excerpt && (
-                  <p className="mt-5 text-base leading-8 text-slate-500">
-                    {article.excerpt}
-                  </p>
-                )}
-
-                {article.author_name && (
-                  <p className="mt-5 text-sm font-bold text-hmif-teal">
-                    Oleh {article.author_name}
-                  </p>
-                )}
-              </div>
-
-              {article.cover_image && (
-                <img
-                  src={article.cover_image}
-                  alt=""
-                  className="max-h-[520px] w-full bg-hmif-surface object-cover"
-                />
-              )}
-
-              <div className="px-6 py-8 sm:px-10 sm:py-10">
-                <div className="whitespace-pre-wrap break-words text-sm leading-8 text-slate-600 sm:text-base">
-                  {article.content}
-                </div>
-              </div>
-            </Card>
-
-            {article.programs?.length > 0 && (
-              <section className="mt-14">
-                <div className="mb-7">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-hmif-teal">
-                    Program kerja
-                  </p>
-
-                  <h2 className="mt-2 font-heading text-2xl font-extrabold text-hmif-navy sm:text-3xl">
-                    Program terkait berita ini
-                  </h2>
-
-                  <p className="mt-3 text-sm leading-7 text-slate-500">
-                    Program kerja HMIF yang berkaitan dengan informasi atau
-                    kegiatan dalam berita ini.
-                  </p>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {article.programs.map((program) => (
-                    <RelatedProgramCard key={program.id} program={program} />
-                  ))}
-                </div>
-              </section>
-            )}
+              {/* Right sidebar */}
+              <NewsSidebar article={article} />
+            </div>
           </>
         ) : null}
-      </section>
+      </div>
     </main>
   );
 }
