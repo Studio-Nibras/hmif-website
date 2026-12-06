@@ -59,13 +59,13 @@ export default function PublicNewsDetailPage() {
 
   return (
     <main className="min-h-screen bg-hmif-surface">
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32">
         {loading ? (
-          <Card className="grid min-h-80 place-items-center rounded-3xl">
+          <Card className="grid min-h-80 place-items-center rounded-3xl border-slate-200/70 shadow-sm">
             <Loading label="Memuat artikel..." />
           </Card>
         ) : error ? (
-          <Card className="rounded-3xl px-6 py-16 text-center">
+          <Card className="rounded-3xl border-slate-200/70 px-6 py-16 text-center shadow-sm">
             <h1 className="font-heading text-2xl font-extrabold text-hmif-navy">
               Artikel tidak tersedia
             </h1>
@@ -76,28 +76,17 @@ export default function PublicNewsDetailPage() {
               to="/berita"
               className="mt-6 inline-flex rounded-xl bg-hmif-teal px-5 py-3 text-sm font-bold text-white transition hover:bg-hmif-teal-dark"
             >
-              Kembali ke berita
+              Lihat berita lainnya
             </Link>
           </Card>
         ) : article ? (
           <>
-            <div className="mb-7">
-              <Link
-                to="/berita"
-                className="inline-flex items-center gap-2 text-sm font-bold text-hmif-teal transition hover:text-hmif-teal-dark"
-              >
-                <span aria-hidden="true">←</span>
-                Kembali ke berita
-              </Link>
-            </div>
-
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-10">
-              {/* Main article */}
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-14">
               <article className="min-w-0">
-                <div className="mb-6">
+                <header className="mb-8">
                   <nav
                     aria-label="Breadcrumb"
-                    className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400"
+                    className="mb-7 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400"
                   >
                     <Link to="/" className="transition hover:text-hmif-teal">
                       Beranda
@@ -120,28 +109,31 @@ export default function PublicNewsDetailPage() {
                   </nav>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <Badge className="bg-hmif-teal/10 font-extrabold text-hmif-teal">
+                    <Badge className="rounded-full border border-hmif-teal/10 bg-hmif-teal/5 px-3 py-1 text-[11px] font-extrabold text-hmif-teal">
                       {article.category_name}
                     </Badge>
 
-                    <span className="text-xs font-medium text-slate-400">
+                    <time
+                      dateTime={article.published_at}
+                      className="text-xs font-medium text-slate-400"
+                    >
                       {formatDate(article.published_at)}
-                    </span>
+                    </time>
                   </div>
 
-                  <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-hmif-navy sm:text-4xl lg:text-[2.75rem]">
+                  <h1 className="mt-5 max-w-4xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight text-hmif-navy sm:text-4xl lg:text-5xl">
                     {article.title}
                   </h1>
 
                   {article.excerpt && (
-                    <p className="mt-5 text-base leading-8 text-slate-500 sm:text-lg">
+                    <p className="mt-5 max-w-3xl text-base leading-7 text-slate-500 sm:text-lg sm:leading-8">
                       {article.excerpt}
                     </p>
                   )}
 
                   {article.author_name && (
-                    <div className="mt-6 flex items-center gap-3">
-                      <div className="grid h-10 w-10 place-items-center rounded-full bg-hmif-teal/10 font-heading font-extrabold text-hmif-teal">
+                    <div className="mt-7 flex items-center gap-3 border-t border-slate-200/70 pt-5">
+                      <div className="grid size-10 place-items-center rounded-full bg-hmif-teal/10 font-heading font-extrabold text-hmif-teal">
                         {article.author_name.charAt(0).toUpperCase()}
                       </div>
 
@@ -154,11 +146,10 @@ export default function PublicNewsDetailPage() {
                       </div>
                     </div>
                   )}
-                </div>
+                </header>
 
-                {/* Cover image stays in the left column */}
                 {article.cover_image && (
-                  <div className="mb-8 aspect-[16/9] overflow-hidden rounded-2xl bg-hmif-surface shadow-sm sm:rounded-3xl">
+                  <div className="mb-8 aspect-[16/9] overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-900/5 sm:rounded-3xl">
                     <img
                       src={article.cover_image}
                       alt={article.title}
@@ -167,19 +158,18 @@ export default function PublicNewsDetailPage() {
                   </div>
                 )}
 
-                {/* Article content */}
                 <Card
                   as="section"
-                  className="rounded-2xl border-slate-200/80 p-6 sm:rounded-3xl sm:p-9"
+                  className="rounded-2xl border-slate-200/70 bg-white p-6 shadow-sm shadow-slate-900/[0.02] sm:rounded-3xl sm:p-9 lg:p-10"
                 >
-                  <div className="whitespace-pre-wrap break-words text-sm leading-8 text-slate-600 sm:text-base sm:leading-9">
+                  <div className="whitespace-pre-wrap break-words text-[15px] leading-8 text-slate-600 sm:text-base sm:leading-9">
                     {article.content || "Konten artikel belum tersedia."}
                   </div>
 
-                  <div className="mt-9 border-t border-slate-100 pt-6">
+                  <div className="mt-10 border-t border-slate-100 pt-6">
                     <Link
                       to="/berita"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-hmif-teal transition hover:text-hmif-teal-dark"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-hmif-teal transition-colors hover:text-hmif-teal-dark"
                     >
                       ← Jelajahi berita lainnya
                     </Link>
@@ -187,7 +177,6 @@ export default function PublicNewsDetailPage() {
                 </Card>
               </article>
 
-              {/* Right sidebar */}
               <NewsSidebar article={article} />
             </div>
           </>
