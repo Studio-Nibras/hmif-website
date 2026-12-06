@@ -5,6 +5,7 @@ import AboutHero from "./components/AboutHero";
 import ProfileSection from "./components/ProfileSection";
 import VisionMissionSection from "./components/VisionMissionSection";
 import OrganizationStructure from "./components/OrganizationStructure";
+import AboutContactSection from "./components/AboutContactSection";
 
 export default function AboutPage() {
   const { settings } = usePublicSettings();
@@ -57,6 +58,8 @@ export default function AboutPage() {
         loading={loading}
         error={error}
       />
+
+      <AboutContactSection />
     </main>
   );
 }
