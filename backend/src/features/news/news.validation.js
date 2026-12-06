@@ -1,5 +1,17 @@
 const allowedStatuses = ["draft", "published"];
 
+function validateCategory(body) {
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+
+  if (!name || name.length > 100) {
+    return { error: "Nama kategori wajib diisi dan maksimal 100 karakter" };
+  }
+
+  return {
+    data: { name },
+  };
+}
+
 function validateArticle(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const content = typeof body.content === "string" ? body.content.trim() : "";
@@ -105,6 +117,7 @@ function validateNewsFilters(query) {
 
 module.exports = {
   allowedStatuses,
+  validateCategory,
   validateArticle,
   validateId,
   validateNewsFilters,

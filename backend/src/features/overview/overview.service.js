@@ -3,6 +3,7 @@ const pool = require("../../config/database");
 async function getOverviewStats() {
   const [rows] = await pool.query(`
     SELECT
+      (SELECT COUNT(*) FROM organization_members WHERE is_active = 1) AS totalMembers,
       (SELECT COUNT(*) FROM news_articles) AS totalNews,
       (SELECT COUNT(*) FROM programs) AS totalPrograms,
       (
@@ -18,6 +19,7 @@ async function getOverviewStats() {
   const stats = rows[0];
 
   return {
+    totalMembers: Number(stats.totalMembers),
     totalNews: Number(stats.totalNews),
     totalPrograms: Number(stats.totalPrograms),
     totalPublished: Number(stats.totalPublished),

@@ -2,6 +2,7 @@ const newsService = require("./news.service");
 
 const {
   validateArticle,
+  validateCategory,
   validateId,
   validateNewsFilters,
 } = require("./news.validation");
@@ -15,6 +16,29 @@ async function getCategories(req, res, next) {
     return res.json({
       success: true,
       categories,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function createCategory(req, res, next) {
+  try {
+    const validation = validateCategory(req.body || {});
+
+    if (validation.error) {
+      return res.status(400).json({
+        success: false,
+        message: validation.error,
+      });
+    }
+
+    const category = await newsService.createCategory(validation.data);
+
+    return res.status(201).json({
+      success: true,
+      message: "Kategori berhasil ditambahkan",
+      category,
     });
   } catch (error) {
     next(error);
@@ -202,6 +226,7 @@ async function uploadImage(req, res, next) {
 
 module.exports = {
   getCategories,
+  createCategory,
   getArticles,
   getArticleById,
   createArticle,

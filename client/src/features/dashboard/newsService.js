@@ -14,6 +14,13 @@ export function getNewsCategories() {
   return apiRequest("/admin/news/categories");
 }
 
+export function createNewsCategory(data) {
+  return apiRequest("/admin/news/categories", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
 export function getNews(params = {}) {
   const query = new URLSearchParams();
 

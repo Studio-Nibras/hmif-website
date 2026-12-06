@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Card, Input } from "../../../components/ui";
+import {
+  ArrowLeft,
+  ArrowRight,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
+import { Button, Input } from "../../../components/ui";
 import { loginAdmin } from "../services/authService";
 
 export default function LoginPage() {
@@ -27,76 +34,104 @@ export default function LoginPage() {
 
   return (
     <main className="relative grid min-h-screen place-items-center overflow-hidden bg-hmif-surface px-5 py-10">
-      <div className="pointer-events-none absolute -right-32 -top-32 size-80 rounded-full bg-hmif-sky/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-hmif-cyan/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-28 -top-32 size-96 rounded-full bg-hmif-sky/35 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-hmif-cyan/15 blur-3xl" />
 
-      <section className="relative w-full max-w-md">
-        <Card className="rounded-3xl border-hmif-navy/[0.08] p-7 shadow-[0_20px_60px_-20px_rgba(23,54,79,0.15)] sm:p-9">
-          <div className="mb-7">
-            <h2 className="font-heading text-2xl font-extrabold tracking-tight text-hmif-navy">
-              Selamat datang
-            </h2>
+      <section className="relative w-full max-w-[440px]">
+        {/* <div className="mb-5 flex items-center justify-center gap-3">
+          <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-hmif-teal to-hmif-teal-dark font-heading text-lg font-extrabold text-white shadow-lg shadow-hmif-teal/20">
+            H
+          </span>
+          <span className="font-heading text-sm font-extrabold tracking-wide text-hmif-navy">
+            HMIF UNIBA
+          </span>
+        </div> */}
+
+        <div className="rounded-3xl border border-hmif-navy/[0.08] bg-white p-6 shadow-[0_24px_70px_-30px_rgba(23,54,79,0.28)] sm:p-9">
+          <div className="mb-7 text-center">
+            {/* <span className="inline-flex items-center gap-2 rounded-full bg-hmif-teal/5 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-hmif-teal">
+              <ShieldCheck aria-hidden="true" className="size-3.5" />
+              Portal administrator
+            </span> */}
+            <h1 className="mt-5 font-heading text-2xl font-extrabold tracking-tight text-hmif-navy sm:text-[28px]">
+              Selamat datang kembali
+            </h1>
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              Masuk untuk mengelola website HMIF UNIBA Surakarta.
+              Masuk untuk mengelola website HMIF UNIBA.
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
             >
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            <Input
-              id="email"
-              label="Email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="admin@hmif.com"
-              autoComplete="username"
-              required
-              className="border-hmif-navy/10 bg-hmif-surface py-3.5 focus:bg-white focus:ring-4 focus:ring-hmif-teal/10"
-            />
+            <div className="relative">
+              <Mail
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-[42px] size-[18px] text-slate-400"
+              />
+              <Input
+                id="email"
+                label="Email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="admin@hmif.com"
+                autoComplete="username"
+                required
+                className="min-h-12 rounded-xl bg-slate-50 pl-11 focus:bg-white"
+              />
+            </div>
 
-            <Input
-              id="password"
-              label="Password"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Masukkan password"
-              autoComplete="current-password"
-              required
-              className="border-hmif-navy/10 bg-hmif-surface py-3.5 focus:bg-white focus:ring-4 focus:ring-hmif-teal/10"
-            />
+            <div className="relative">
+              <LockKeyhole
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-[42px] size-[18px] text-slate-400"
+              />
+              <Input
+                id="password"
+                label="Password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Masukkan password"
+                autoComplete="current-password"
+                required
+                className="min-h-12 rounded-xl bg-slate-50 pl-11 focus:bg-white"
+              />
+            </div>
 
             <Button
               type="submit"
+              size="lg"
               loading={loading}
               fullWidth
-              className="py-3.5 font-heading"
+              className="mt-2 min-h-[52px] rounded-xl font-heading font-bold"
             >
               {loading ? "Memverifikasi..." : "Masuk"}
-              {!loading && <span aria-hidden="true">→</span>}
+              {!loading && <ArrowRight aria-hidden="true" className="size-4" />}
             </Button>
-            <p className="mt-6 text-center text-xs leading-5 text-slate-500">
-              Akses khusus administrator
-            </p>
-            <div className="mt-5 text-center">
-              <Link
-                to="/"
-                className="text-sm font-semibold text-hmif-teal transition hover:text-hmif-teal-dark"
-              >
-                Kembali ke halaman utama
-              </Link>
-            </div>
           </form>
-        </Card>
+
+          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <ShieldCheck aria-hidden="true" className="size-4 text-hmif-teal" />
+            Akses khusus administrator
+          </div>
+
+          <Link
+            to="/"
+            className="mt-7 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-hmif-teal"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            Kembali ke halaman utama
+          </Link>
+        </div>
       </section>
     </main>
   );

@@ -1,30 +1,37 @@
+import {
+  ClipboardList,
+  FileClock,
+  Send,
+  UsersRound,
+} from "lucide-react";
+
 export const contentStats = [
   {
-    key: "totalNews",
-    label: "Total Berita",
-    detail: "Artikel dalam sistem",
-    icon: "▤",
+    key: "totalMembers",
+    label: "Anggota aktif",
+    detail: "Pengurus aktif terdaftar",
+    icon: UsersRound,
     color: "bg-sky-50 text-sky-700",
-  },
-  {
-    key: "totalPrograms",
-    label: "Program Kerja",
-    detail: "Program dan kegiatan",
-    icon: "▦",
-    color: "bg-violet-50 text-violet-700",
   },
   {
     key: "totalPublished",
     label: "Publikasi",
-    detail: "Konten yang diterbitkan",
-    icon: "↗",
+    detail: "Berita dan program yang terbit",
+    icon: Send,
     color: "bg-emerald-50 text-emerald-700",
+  },
+  {
+    key: "totalPrograms",
+    label: "Program kerja",
+    detail: "Program dan kegiatan",
+    icon: ClipboardList,
+    color: "bg-violet-50 text-violet-700",
   },
   {
     key: "totalDraft",
     label: "Draft",
     detail: "Konten belum diterbitkan",
-    icon: "◷",
+    icon: FileClock,
     color: "bg-amber-50 text-amber-700",
   },
 ];

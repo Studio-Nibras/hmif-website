@@ -11,6 +11,63 @@ async function getCategories() {
   return categories;
 }
 
+async function createCategory(category) {
+  const baseSlug = createSlug(category.name).slice(0, 120);
+  let slug = baseSlug;
+  let suffix = 2;
+
+  while (true) {
+    const [existingSlugs] = await pool.execute(
+      `SELECT id
+       FROM news_categories
+       WHERE slug = ?
+       LIMIT 1`,
+      [slug],
+    );
+
+    if (existingSlugs.length) {
+      const ending = `-${suffix++}`;
+      slug = `${baseSlug.slice(0, 120 - ending.length)}${ending}`;
+      continue;
+    }
+
+    try {
+      const [result] = await pool.execute(
+        `INSERT INTO news_categories (name, slug)
+         VALUES (?, ?)`,
+        [category.name, slug],
+      );
+
+      return {
+        id: result.insertId,
+        name: category.name,
+        slug,
+      };
+    } catch (error) {
+      if (error.code !== "ER_DUP_ENTRY") {
+        throw error;
+      }
+
+      const [existingNames] = await pool.execute(
+        `SELECT id
+         FROM news_categories
+         WHERE name = ?
+         LIMIT 1`,
+        [category.name],
+      );
+
+      if (existingNames.length) {
+        const conflict = new Error("Nama kategori tersebut sudah digunakan.");
+        conflict.status = 409;
+        throw conflict;
+      }
+
+      const ending = `-${suffix++}`;
+      slug = `${baseSlug.slice(0, 120 - ending.length)}${ending}`;
+    }
+  }
+}
+
 async function getArticles(filters) {
   const { page, limit, offset, search, status, categoryId } = filters;
 
@@ -308,6 +365,7 @@ async function deleteArticle(id) {
 
 module.exports = {
   getCategories,
+  createCategory,
   getArticles,
   getArticleById,
   createArticle,

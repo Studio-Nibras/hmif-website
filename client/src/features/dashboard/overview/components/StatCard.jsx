@@ -1,6 +1,8 @@
 import { Card } from "../../../../components/ui";
 
 export default function StatCard({ stat }) {
+  const Icon = stat.icon;
+
   return (
     <Card
       as="article"
@@ -9,9 +11,9 @@ export default function StatCard({ stat }) {
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-semibold text-slate-500">{stat.label}</p>
         <span
-          className={`grid size-10 place-items-center rounded-xl text-xl font-bold ${stat.color}`}
+          className={`grid size-10 place-items-center rounded-xl ${stat.color}`}
         >
-          {stat.icon}
+          <Icon aria-hidden="true" className="size-[18px]" strokeWidth={1.9} />
         </span>
       </div>
 

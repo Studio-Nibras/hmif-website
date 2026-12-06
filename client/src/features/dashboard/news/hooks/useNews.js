@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  createNewsCategory,
   deleteNews,
   getNews,
   getNewsCategories,
@@ -208,6 +209,23 @@ export default function useNews() {
     setRefreshKey((current) => current + 1);
   }
 
+  async function handleCategorySaved(name) {
+    const result = await createNewsCategory({ name });
+    const category = result.category;
+
+    if (!category) {
+      throw new Error("Kategori tidak diterima dari server.");
+    }
+
+    setCategories((current) =>
+      [...current, category].sort((a, b) => a.name.localeCompare(b.name, "id")),
+    );
+    setNotice("Kategori berhasil ditambahkan.");
+    setError("");
+
+    return category;
+  }
+
   function openCreate() {
     setFormData(null);
     setFormOpen(true);
@@ -247,6 +265,7 @@ export default function useNews() {
     openEdit,
     handleDelete,
     handleSaved,
+    handleCategorySaved,
     openCreate,
     closeForm,
   };

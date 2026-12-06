@@ -9,6 +9,7 @@ const router = express.Router();
 router.use(requireAdmin);
 
 router.get("/categories", newsController.getCategories);
+router.post("/categories", newsController.createCategory);
 router.get("/", newsController.getArticles);
 
 router.post("/upload-image", handleImageUpload, newsController.uploadImage);

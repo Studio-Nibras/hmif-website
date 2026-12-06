@@ -1,7 +1,7 @@
 import WelcomeSection from "../components/WelcomeSection";
 import ContentStats from "../components/ContentStats";
 import PublicationActivity from "../components/PublicationActivity";
-import NextSteps from "../components/NextSteps";
+import RecentAdminActivity from "../components/RecentAdminActivity";
 import OverviewFooter from "../components/OverviewFooter";
 
 export default function OverviewPage({ admin }) {
@@ -10,9 +10,9 @@ export default function OverviewPage({ admin }) {
       <WelcomeSection admin={admin} />
       <ContentStats />
 
-      <section className="mt-8 grid gap-5 xl:grid-cols-[1.45fr_1fr]">
+      <section className="mt-8 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
         <PublicationActivity />
-        <NextSteps />
+        <RecentAdminActivity />
       </section>
 
       <OverviewFooter />

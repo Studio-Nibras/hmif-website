@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Settings } from "lucide-react";
 import { Loading } from "../../../components/ui";
 
 import useAdminSession from "../hooks/useAdminSession";
@@ -70,7 +71,6 @@ export default function DashboardPage() {
       onLogout={handleLogout}
       admin={admin}
       loggingOut={loggingOut}
-      pageTitle={pageTitle}
       error={error}
       onDismissError={() => setError("")}
     >
@@ -89,7 +89,7 @@ export default function DashboardPage() {
       ) : (
         <DashboardPlaceholder
           title={pageTitle}
-          icon={activeItem?.icon || "⚙"}
+          icon={activeItem?.icon || Settings}
           onBack={() => setActiveSection("overview")}
         />
       )}
