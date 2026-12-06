@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import heroImage from "../../../../assets/hero.webp";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 export default function AboutHero() {
   return (
@@ -13,84 +13,52 @@ export default function AboutHero() {
 
       <div className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 size-80 rounded-full bg-hmif-cyan/10 blur-3xl" />
 
-      <div className="mx-auto grid min-h-[580px] max-w-7xl items-center gap-4 px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-0 lg:py-16">
-        {/* Content */}
-        <div className="relative z-10 max-w-2xl">
+      <div className="relative mx-auto flex min-h-[500px] max-w-7xl items-center justify-center px-5 py-24 sm:min-h-[520px] sm:px-8 sm:py-28 lg:min-h-[560px]">
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-hmif-cyan/25 bg-white/[0.06] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-hmif-cyan sm:text-xs">
             <span className="size-2 rounded-full bg-hmif-cyan" />
             Mengenal HMIF UNIBA
           </div>
 
-          <h1 className="mt-7 max-w-xl font-heading text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[60px]">
+          <h1 className="mx-auto mt-6 max-w-4xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight sm:mt-7 sm:text-5xl lg:text-[60px]">
             Lebih dari sekadar belajar teknologi.
           </h1>
 
-          <p className="mt-6 max-w-lg text-sm leading-7 text-sky-100/75 sm:text-base sm:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-sky-100/75 sm:mt-6 sm:text-base sm:leading-8">
             Mengenal lebih dekat Himpunan Mahasiswa Informatika Universitas
             Islam Batik Surakarta, ruang untuk bertumbuh, berkolaborasi, dan
             berinovasi.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8">
             <Link
               to="/#tentang"
-              className="rounded-xl bg-hmif-cyan px-5 py-3.5 text-sm font-extrabold text-hmif-teal-dark transition hover:-translate-y-0.5 hover:bg-white"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-hmif-cyan px-5 py-3.5 text-sm font-extrabold text-hmif-teal-dark transition-colors hover:bg-white"
             >
               Kenali HMIF
-              <span aria-hidden="true"> →</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4"
+                strokeWidth={1.75}
+              />
             </Link>
 
             <a
               href="#struktur-organisasi"
-              className="rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
               Struktur Organisasi
+              <ArrowDown
+                aria-hidden="true"
+                className="size-4"
+                strokeWidth={1.75}
+              />
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-3 text-xs text-sky-100/60">
+          <div className="mt-8 flex items-center justify-center gap-3 text-xs text-sky-100/60 sm:mt-10">
             <span className="h-px w-9 bg-hmif-cyan" />
             Belajar bersama. Berkarya bersama.
-          </div>
-        </div>
-
-        {/* Visual */}
-        <div className="relative mx-auto flex min-h-[350px] w-full max-w-xl items-end justify-center sm:min-h-[430px] lg:min-h-[540px]">
-          <div className="pointer-events-none absolute bottom-5 left-1/2 size-64 -translate-x-1/2 rounded-full bg-hmif-cyan/15 blur-3xl sm:size-80" />
-
-          <img
-            src={heroImage}
-            alt="Ilustrasi mahasiswa Informatika"
-            className="relative z-10 max-h-[390px] w-auto max-w-full object-contain drop-shadow-2xl sm:max-h-[470px] lg:max-h-[540px]"
-          />
-
-          {/* Floating card */}
-          <div className="absolute left-0 top-10 z-20 max-w-[175px] animate-[hero-float_5s_ease-in-out_infinite] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:left-2 sm:top-16 sm:max-w-[190px]">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-sky-100/70">
-              Tentang Kami
-            </p>
-
-            <p className="mt-2 font-heading text-sm font-extrabold text-white">
-              Ruang bertumbuh dan berkolaborasi
-            </p>
-
-            <div className="mt-3 flex gap-1">
-              <span className="h-1.5 w-8 rounded-full bg-hmif-cyan" />
-              <span className="h-1.5 w-4 rounded-full bg-white/30" />
-              <span className="h-1.5 w-4 rounded-full bg-white/30" />
-            </div>
-          </div>
-
-          <div className="absolute bottom-10 right-0 z-20 w-[170px] animate-[hero-float_7s_ease-in-out_infinite] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:right-1 sm:w-[195px] lg:bottom-16">
-            <p className="text-xs font-bold text-sky-100/80">HMIF UNIBA</p>
-
-            <p className="mt-2 font-heading text-lg font-extrabold text-white">
-              Bertumbuh bersama.
-            </p>
-
-            <p className="mt-1 text-[10px] leading-5 text-sky-100/60">
-              Belajar, berkarya, dan berinovasi.
-            </p>
           </div>
         </div>
       </div>

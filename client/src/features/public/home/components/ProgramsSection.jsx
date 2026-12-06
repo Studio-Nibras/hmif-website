@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getPublicPrograms } from "../../programs/programsService";
 
 export default function ProgramsSection() {
@@ -103,8 +104,12 @@ export default function ProgramsSection() {
                   {program.description || "Informasi program kerja HMIF."}
                 </p>
 
-                <span className="grid size-10 place-items-center rounded-full border border-slate-200 text-lg text-hmif-teal transition duration-300 group-hover:border-hmif-teal group-hover:bg-hmif-teal group-hover:text-white sm:justify-self-end">
-                  <span aria-hidden="true">↗</span>
+                <span className="grid size-10 place-items-center rounded-full border border-slate-200 text-hmif-teal transition-colors duration-200 group-hover:border-hmif-teal group-hover:bg-hmif-teal group-hover:text-white sm:justify-self-end">
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4"
+                    strokeWidth={1.75}
+                  />
                 </span>
               </Link>
             ))
@@ -117,9 +122,11 @@ export default function ProgramsSection() {
             className="group inline-flex items-center gap-3 rounded-xl  px-5 py-3 text-sm font-extrabold text-hmif-teal transition hover:text-hmif-teal-dark"
           >
             Lihat semua program kerja
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-1"
+              strokeWidth={1.75}
+            />
           </Link>
         </div>
       </div>

@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Badge, Card, Loading } from "../../../../components/ui";
 
 function NewsPlaceholder() {
   return (
     <div className="relative grid h-full place-items-center overflow-hidden bg-gradient-to-br from-hmif-teal-dark via-hmif-teal to-hmif-navy">
-      <div className="absolute -right-12 -top-16 size-64 rounded-full border border-white/10" />
-      <div className="absolute -right-2 -top-6 size-44 rounded-full border border-white/10" />
-      <div className="absolute -bottom-24 -left-12 size-56 rounded-full bg-hmif-cyan/10 blur-2xl" />
-
-      <div className="relative grid size-24 place-items-center rounded-3xl border border-white/15 bg-white/[0.07] shadow-2xl backdrop-blur-sm">
+      <div className="relative grid size-24 place-items-center rounded-2xl border border-white/15 bg-white/[0.07]">
         <span className="font-heading text-5xl font-extrabold tracking-tighter text-white">
           H
         </span>
@@ -16,7 +13,7 @@ function NewsPlaceholder() {
 
       <div className="absolute bottom-5 left-6 flex items-center gap-2">
         <span className="size-1.5 rounded-full bg-hmif-cyan" />
-        <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-white/60">
+        <span className="text-[10px] font-bold tracking-[0.12em] text-white/70">
           HMIF UNIBA SURAKARTA
         </span>
       </div>
@@ -50,9 +47,11 @@ export default function NewsSection({ articles, loading, error }) {
             className="group inline-flex items-center gap-2 text-sm font-extrabold text-hmif-teal transition hover:text-hmif-teal-dark"
           >
             Semua berita
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-1"
+              strokeWidth={1.75}
+            />
           </Link>
         </div>
 
@@ -109,9 +108,11 @@ export default function NewsSection({ articles, loading, error }) {
 
                     <div className="mt-6 flex items-center gap-2 text-xs font-extrabold text-hmif-teal">
                       Baca selengkapnya
-                      <span className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-4 transition-transform group-hover:translate-x-1"
+                        strokeWidth={1.75}
+                      />
                     </div>
                   </div>
                 </Link>

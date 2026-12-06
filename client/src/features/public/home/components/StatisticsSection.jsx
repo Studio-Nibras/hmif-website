@@ -68,7 +68,7 @@ export default function StatisticsSection({
                     {stat.label}
                   </h3>
 
-                  <p className="mt-1 max-w-32 text-[9px] leading-4 text-hmif-navy/60 sm:text-[10px] sm:leading-5">
+                  <p className="mt-1 max-w-32 text-xs leading-5 text-hmif-navy/70">
                     {stat.caption}
                   </p>
                 </div>

@@ -164,6 +164,17 @@ export default function OrganizationStructure({
     });
   }, [divisions, members]);
 
+  const memberCountByDivision = useMemo(() => {
+    const counts = new Map();
+
+    members.forEach((member) => {
+      const divisionId = String(member.division_id);
+      counts.set(divisionId, (counts.get(divisionId) || 0) + 1);
+    });
+
+    return counts;
+  }, [members]);
+
   const visibleMembers =
     activeDivision === "all"
       ? sortedMembers
@@ -176,7 +187,10 @@ export default function OrganizationStructure({
   );
 
   return (
-    <section className="bg-hmif-surface px-5 py-20 sm:px-8 sm:py-28">
+    <section
+      id="struktur-organisasi"
+      className="bg-hmif-surface px-5 py-20 sm:px-8 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
@@ -202,7 +216,7 @@ export default function OrganizationStructure({
         {/* Division Tabs */}
         <div className="mb-7">
           <div
-            className="flex gap-2 overflow-x-auto pb-3 md:flex-wrap md:overflow-visible"
+            className="flex flex-wrap gap-2"
             role="group"
             aria-label="Filter anggota berdasarkan divisi"
           >
@@ -210,13 +224,13 @@ export default function OrganizationStructure({
               type="button"
               onClick={() => setActiveDivision("all")}
               aria-pressed={activeDivision === "all"}
-              className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 sm:text-sm ${
+              className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
                 activeDivision === "all"
-                  ? "bg-hmif-teal-dark text-white shadow-md shadow-hmif-teal/10"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-hmif-cyan/50 hover:text-hmif-teal"
+                  ? "bg-hmif-teal text-white shadow-lg shadow-hmif-teal/15"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-hmif-teal hover:text-hmif-teal"
               }`}
             >
-              Lihat Semua Anggota
+              Semua
             </button>
 
             {divisions.map((division) => (
@@ -225,20 +239,23 @@ export default function OrganizationStructure({
                 type="button"
                 onClick={() => setActiveDivision(String(division.id))}
                 aria-pressed={activeDivision === String(division.id)}
-                className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 sm:text-sm ${
+                className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
                   activeDivision === String(division.id)
-                    ? "bg-hmif-teal-dark text-white shadow-md shadow-hmif-teal/10"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-hmif-cyan/50 hover:text-hmif-teal"
+                    ? "bg-hmif-teal text-white shadow-lg shadow-hmif-teal/15"
+                    : "border border-slate-200 bg-white text-slate-600 hover:border-hmif-teal hover:text-hmif-teal"
                 }`}
               >
                 {division.name}
+                <span className="ml-2 text-xs opacity-70">
+                  {memberCountByDivision.get(String(division.id)) || 0}
+                </span>
               </button>
             ))}
           </div>
         </div>
 
         {/* Selected Division Heading */}
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5">
           <div>
             <h3 className="font-heading text-lg font-extrabold text-hmif-navy sm:text-xl">
               {selectedDivision ? selectedDivision.name : "Semua Anggota"}
@@ -247,11 +264,6 @@ export default function OrganizationStructure({
             <div className="mt-2 h-1 w-9 rounded-full bg-hmif-cyan" />
           </div>
 
-          {!loading && (
-            <span className="shrink-0 rounded-lg bg-hmif-teal/10 px-3 py-1.5 text-xs font-bold text-hmif-teal">
-              {visibleMembers.length} Anggota
-            </span>
-          )}
         </div>
 
         {/* Loading State */}

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function AboutSection({ settings, shortProfile }) {
   const title =
@@ -67,9 +68,11 @@ export default function AboutSection({ settings, shortProfile }) {
               className="group mt-7 inline-flex items-center gap-3 rounded-xl bg-hmif-teal-dark px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-hmif-teal/15 transition hover:-translate-y-1 hover:bg-hmif-teal"
             >
               Kenali HMIF lebih lanjut
-              <span className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-1"
+                strokeWidth={1.75}
+              />
             </Link>
           </div>
         </div>
@@ -94,7 +97,11 @@ export default function AboutSection({ settings, shortProfile }) {
                       {item.label}
                     </span>
 
-                    <span className="text-2xl text-hmif-teal/50">↗</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-5 text-hmif-teal/50"
+                      strokeWidth={1.75}
+                    />
                   </div>
 
                   <div className="my-7 h-px w-full bg-hmif-teal/10" />

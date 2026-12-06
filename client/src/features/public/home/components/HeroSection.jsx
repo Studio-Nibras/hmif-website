@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import heroImage from "../../../../assets/hero.webp";
 import CountUp from "./CountUp";
 
@@ -63,7 +64,7 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
       <div className="pointer-events-none absolute -right-12 top-44 -z-10 size-[320px] rounded-full border border-white/[0.07] sm:size-[440px]" />
 
       <div className="mx-auto grid min-h-[690px] max-w-7xl items-center gap-4 px-5 pb-14 pt-22 sm:px-8 lg:min-h-[730px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-0 lg:pb-16 lg:pt-28">
-        <div className="relative z-10 max-w-2xl py-0 lg:py-0">
+        <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-hmif-cyan/25 bg-white/[0.06] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-hmif-cyan sm:text-xs">
             <span className="size-2 rounded-full bg-hmif-cyan" />
             Himpunan Mahasiswa Informatika
@@ -80,15 +81,19 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <HeroAction
               href={content.primary_cta_href}
-              className="rounded-xl bg-hmif-cyan px-5 py-3.5 text-sm font-extrabold text-hmif-teal-dark transition hover:-translate-y-0.5 hover:bg-white"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-hmif-cyan px-5 py-3.5 text-sm font-extrabold text-hmif-teal-dark transition-colors hover:bg-white"
             >
               {content.primary_cta_label}
-              <span aria-hidden="true"> →</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4"
+                strokeWidth={1.75}
+              />
             </HeroAction>
 
             <HeroAction
               href={content.secondary_cta_href}
-              className="rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="inline-flex min-h-12 items-center rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
               {content.secondary_cta_label}
             </HeroAction>
@@ -119,10 +124,10 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
           <img
             src={heroImage}
             alt="Representasi mahasiswa Informatika"
-            className="relative z-10 max-h-[470px] w-auto max-w-full object-contain drop-shadow-2xl sm:max-h-[520px] lg:max-h-[590px] gap-0"
+            className="relative z-10 max-h-[470px] w-auto max-w-full object-contain drop-shadow-2xl sm:max-h-[520px] lg:max-h-[590px]"
           />
 
-          <div className="absolute left-0 top-12 z-20 max-w-[190px] animate-[hero-float_5s_ease-in-out_infinite] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:left-2 sm:top-20">
+          <div className="absolute left-0 top-12 z-20 max-w-[190px] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:left-2 sm:top-20">
             <p className="text-[10px] font-bold uppercase tracking-wider text-sky-100/70">
               Fokus Kami
             </p>
@@ -130,21 +135,19 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
             <p className="mt-2 font-heading text-sm font-extrabold text-white">
               Teknologi untuk masa depan
             </p>
-
-            <div className="mt-3 flex gap-1">
-              <span className="h-1.5 w-8 rounded-full bg-hmif-cyan" />
-              <span className="h-1.5 w-4 rounded-full bg-white/30" />
-              <span className="h-1.5 w-4 rounded-full bg-white/30" />
-            </div>
           </div>
 
-          <div className="absolute bottom-12 right-0 z-20 w-[180px] animate-[hero-float_7s_ease-in-out_infinite] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:right-1 sm:w-[205px] lg:bottom-16">
+          <div className="absolute bottom-12 right-0 z-20 w-[180px] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:right-1 sm:w-[205px] lg:bottom-16">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-sky-100/80">
                 Publikasi HMIF
               </span>
 
-              <span className="text-hmif-cyan">↗</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 text-hmif-cyan"
+                strokeWidth={1.75}
+              />
             </div>
 
             <p className="mt-2 font-heading text-3xl font-extrabold text-white">

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 export default function ContactSection() {
   return (
@@ -33,12 +34,14 @@ export default function ContactSection() {
           <div className="sm:justify-self-end">
             <Link
               to="/berita"
-              className="group inline-flex items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 text-sm font-extrabold text-hmif-teal-dark shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:bg-hmif-cyan"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-hmif-teal-dark shadow-xl shadow-black/10 transition-colors duration-200 hover:bg-hmif-cyan"
             >
               Jelajahi berita
-              <span className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-1"
+                strokeWidth={1.75}
+              />
             </Link>
           </div>
         </div>
