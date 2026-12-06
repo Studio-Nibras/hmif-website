@@ -23,12 +23,13 @@ export default function AboutHero() {
       <div className="pointer-events-none absolute -right-12 -top-12 -z-10 size-[320px] rounded-full border border-white/[0.07] sm:size-[440px]" />
 
       <div className="pointer-events-none absolute -bottom-36 left-1/2 -z-10 size-[420px] -translate-x-1/2 rounded-full bg-hmif-cyan/10 blur-3xl" />
+      {/*
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[12%] -z-10 -translate-x-1/2 font-heading text-[220px] font-black leading-none tracking-tighter text-white/[0.025] sm:text-[320px] lg:text-[380px]"
       >
         HMIF
-      </div>
+      </div> */}
 
       <div className="mx-auto flex min-h-[690px] max-w-7xl flex-col items-center justify-center px-5 pb-14 pt-22 text-center sm:px-8 lg:min-h-[730px] lg:pb-16 lg:pt-28">
         <div className="relative z-10 max-w-4xl">
