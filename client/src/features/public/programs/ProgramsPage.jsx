@@ -123,43 +123,42 @@ export default function ProgramsPage() {
 
   return (
     <main className="min-h-screen bg-hmif-surface">
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-hmif-teal-dark via-hmif-teal to-hmif-navy px-5 py-20 text-white sm:px-8 sm:py-24 lg:py-28">
-        <div className="pointer-events-none absolute -right-36 -top-44 size-[34rem] rounded-full border-[5rem] border-white/[0.035]" />
-        <div className="pointer-events-none absolute -bottom-48 left-1/4 size-[32rem] rounded-full bg-hmif-cyan/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 top-1/3 size-64 rounded-full border border-white/[0.05]" />
+      <section className="relative isolate overflow-hidden rounded-b-2xl bg-hmif-teal-dark text-white sm:rounded-b-[28px] lg:rounded-b-[36px]">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgba(72,214,232,0.16),transparent_40%),linear-gradient(125deg,#003b4d_0%,#07536a_52%,#17364f_100%)]" />
+        <div className="pointer-events-none absolute -right-32 -top-36 -z-10 size-[520px] rounded-full border border-white/[0.06] sm:size-[640px]" />
+        <div className="pointer-events-none absolute -bottom-40 left-1/2 -z-10 size-[420px] -translate-x-1/2 rounded-full bg-hmif-cyan/10 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-hmif-cyan shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.23em] text-sky-100/80">
-                Program Kerja HMIF
-              </p>
-            </div>
-
-            <h1 className="mt-7 max-w-3xl font-heading text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              {introTitle}
-            </h1>
-
-            <p className="mt-6 max-w-xl text-sm leading-7 text-sky-100/75 sm:text-base sm:leading-8">
-              {introDescription}
-            </p>
-
-            <div className="mt-9 flex items-center gap-3">
-              <span className="h-1 w-10 rounded-full bg-hmif-cyan" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-100/60">
-                HMIF UNIBA Surakarta
-              </span>
-            </div>
+        <div className="relative mx-auto flex min-h-[690px] max-w-7xl flex-col items-center justify-center px-5 pb-14 pt-22 text-center sm:px-8 lg:min-h-[730px] lg:pb-16 lg:pt-28">
+          <div className="inline-flex items-center gap-2 rounded-full border border-hmif-cyan/25 bg-white/[0.06] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-hmif-cyan sm:text-xs">
+            <span className="size-2 rounded-full bg-hmif-cyan" />
+            Program Kerja HMIF
           </div>
+
+          <h1 className="mt-7 max-w-4xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            {introTitle}
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-sky-100/75 sm:text-base sm:leading-8">
+            {introDescription}
+          </p>
+
+          <a
+            href="#daftar-program-kerja"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-hmif-cyan px-5 py-3.5 text-sm font-extrabold text-hmif-teal-dark transition-colors hover:bg-white"
+          >
+            Lihat program kerja
+            <span aria-hidden="true">↓</span>
+          </a>
 
           <ProgramHeroVisual />
         </div>
       </section>
 
       {/* Daftar Program Kerja */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+      <section
+        id="daftar-program-kerja"
+        className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24"
+      >
         <div className="mb-10 grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-end">
           <SectionHeading
             eyebrow="Kegiatan dan pengembangan"
