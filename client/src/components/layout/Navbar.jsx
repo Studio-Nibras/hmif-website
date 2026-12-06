@@ -37,7 +37,7 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
           ? "border-white/10 bg-hmif-teal-dark/80 shadow-lg shadow-slate-950/10 backdrop-blur-md"
-          : "border-transparent bg-transparent"
+          : "border-white/10 bg-hmif-teal-dark/80"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:py-4">
