@@ -218,7 +218,7 @@ export default function PublicNewsPage() {
 
   return (
     <main className="min-h-screen bg-hmif-surface">
-      <section className="relative overflow-hidden bg-gradient-to-br from-hmif-teal-dark via-hmif-teal to-hmif-navy px-5 py-16 text-white sm:px-8 sm:py-24">
+      {/* <section className="relative overflow-hidden bg-gradient-to-br from-hmif-teal-dark via-hmif-teal to-hmif-navy px-5 py-16 text-white sm:px-8 sm:py-24">
         <div className="pointer-events-none absolute -right-20 -top-28 size-80 rounded-full border-[50px] border-white/[0.05]" />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-hmif-cyan/10 blur-3xl" />
 
@@ -241,7 +241,7 @@ export default function PublicNewsPage() {
             HMIF UNIBA SURAKARTA
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32">
         {featuredArticles.length > 0 && !selectedCategory && (
