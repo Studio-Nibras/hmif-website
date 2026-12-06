@@ -243,7 +243,7 @@ export default function PublicNewsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+      <section className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32">
         {featuredArticles.length > 0 && !selectedCategory && (
           <div className="mb-14">
             <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
