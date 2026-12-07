@@ -78,11 +78,15 @@ export default function AboutSection({ settings, shortProfile }) {
         </div>
 
         {organizationInfo.length > 0 && (
-          <div className="mt-16 grid gap-5 md:grid-cols-2 lg:mt-20">
+          <div className="mt-16 grid gap-5 md:grid-cols-[0.9fr_1.1fr] md:items-start lg:mt-20">
             {organizationInfo.map((item) => (
               <article
                 key={item.number}
-                className={`group relative overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-hmif-navy/5 sm:p-9 ${item.style}`}
+                className={`group relative overflow-hidden rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-hmif-navy/5 sm:p-9 ${
+                  organizationInfo.length > 1 && item.number === "02"
+                    ? "md:mt-10"
+                    : ""
+                } ${item.style}`}
               >
                 <span className="pointer-events-none absolute -right-5 -top-10 font-heading text-[150px] font-extrabold leading-none text-hmif-teal/[0.045] transition duration-500 group-hover:scale-110">
                   {item.number}
