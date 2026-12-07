@@ -6,6 +6,7 @@ import ProgramCard from "./components/ProgramCard";
 import SectionHeading from "./components/SectionHeading";
 import DocumentationCard from "./components/DocumentationCard";
 import ProgramHeroVisual from "./components/ProgramHeroVisual";
+import ProgramsContactSection from "./components/ProgramsContactSection";
 import {
   getPublicProgramDocumentation,
   getPublicProgramPageContent,
@@ -412,6 +413,8 @@ export default function ProgramsPage() {
           </div>
         </section>
       )}
+
+      <ProgramsContactSection />
     </main>
   );
 }
