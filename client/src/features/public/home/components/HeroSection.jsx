@@ -133,7 +133,7 @@ export default function HeroSection({ memberCount, settings, members = [] }) {
             </p>
 
             <p className="mt-2 font-heading text-sm font-extrabold text-white">
-              Teknologi untuk masa depan
+              Bertumbuh dalam Kebersamaan
             </p>
           </div>
 
