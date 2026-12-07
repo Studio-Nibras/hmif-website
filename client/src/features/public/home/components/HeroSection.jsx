@@ -44,7 +44,7 @@ function HeroAction({ href, children, className }) {
   );
 }
 
-export default function HeroSection({ articleCount, settings, members = [] }) {
+export default function HeroSection({ memberCount, settings, members = [] }) {
   const content = {
     ...DEFAULT_SETTINGS,
     ...settings,
@@ -140,7 +140,7 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
           <div className="absolute bottom-12 right-0 z-20 w-[180px] rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-xl sm:right-1 sm:w-[205px] lg:bottom-16">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-sky-100/80">
-                Publikasi HMIF
+                Anggota Aktif
               </span>
 
               <ArrowUpRight
@@ -151,11 +151,15 @@ export default function HeroSection({ articleCount, settings, members = [] }) {
             </div>
 
             <p className="mt-2 font-heading text-3xl font-extrabold text-white">
-              <CountUp target={articleCount} suffix="+" />
+              {typeof memberCount === "number" ? (
+                <CountUp target={memberCount} />
+              ) : (
+                "—"
+              )}
             </p>
 
             <p className="mt-1 text-[10px] leading-5 text-sky-100/60">
-              Artikel yang telah diterbitkan
+              Anggota HMIF UNIBA Surakarta
             </p>
           </div>
         </div>
