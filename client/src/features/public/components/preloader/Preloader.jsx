@@ -49,7 +49,7 @@ export default function Preloader({ onComplete }) {
     <div className={`hmif-preloader ${isExiting ? "is-exiting" : ""}`}>
       <div className="preloader-content">
         <div className="preloader-logo-wrapper">
-          <img src={logo} alt="Logo HMIF UNIBA" className="preloader-logo" />
+          <img src={logo} className="preloader-logo" />
         </div>
 
         <div className="preloader-loading">
