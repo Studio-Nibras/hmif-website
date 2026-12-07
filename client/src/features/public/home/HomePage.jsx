@@ -82,7 +82,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection
-        articleCount={articleCount ?? 0}
+        memberCount={statistics.memberCount}
         settings={settings?.homepage}
         members={featuredMembers}
       />
