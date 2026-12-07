@@ -30,7 +30,7 @@ export default function VisionMissionSection({ settings }) {
 
         {/* Vision & Mission */}
         <div
-          className={`grid gap-5 ${
+          className={`grid gap-5 md:items-start ${
             vision && mission ? "md:grid-cols-[0.9fr_1.1fr]" : "md:grid-cols-1"
           }`}
         >
@@ -73,7 +73,11 @@ export default function VisionMissionSection({ settings }) {
 
           {/* Mission */}
           {mission && (
-            <article className="group relative overflow-hidden rounded-2xl border border-slate-200/70 bg-hmif-surface p-7 transition-colors duration-300 hover:border-hmif-cyan/40 sm:p-9 lg:p-10">
+            <article
+              className={`group relative overflow-hidden rounded-2xl border border-slate-200/70 bg-hmif-surface p-7 transition-colors duration-300 hover:border-hmif-cyan/40 sm:p-9 lg:p-10 ${
+                vision ? "md:mt-10" : ""
+              }`}
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-lg bg-hmif-teal/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.15em] text-hmif-teal">
                   Our Mission
