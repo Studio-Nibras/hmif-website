@@ -38,27 +38,23 @@ function NewsImage({ article, className = "" }) {
   );
 }
 
-function FeaturedCard({ article, featured = false }) {
+function FeaturedCard({ article }) {
   return (
     <Card
       as="article"
       padding="none"
-      className={`group overflow-hidden rounded-2xl border-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-hmif-navy/5 ${
-        featured ? "lg:col-span-2" : ""
-      }`}
+      className="group overflow-hidden rounded-2xl border-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-hmif-navy/5 lg:col-span-2"
     >
       <Link
         to={`/berita/${encodeURIComponent(article.slug)}`}
         className="block"
         aria-label={`Baca berita ${article.title}`}
       >
-        <div
-          className={`relative ${featured ? "aspect-[16/8]" : "aspect-[16/10]"}`}
-        >
-          <NewsImage article={article} className="absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-hmif-navy/90 via-hmif-navy/15 to-transparent" />
+        <div className="relative">
+          <NewsImage article={article} className="aspect-[16/10] lg:aspect-[16/8]" />
+          <div className="absolute inset-0 hidden bg-gradient-to-t from-hmif-navy/90 via-hmif-navy/15 to-transparent lg:block" />
 
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+          <div className="absolute inset-x-0 bottom-0 hidden p-5 sm:p-7 lg:block">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <Badge className="bg-hmif-cyan font-bold text-hmif-navy">
                 {article.category_name}
@@ -68,11 +64,7 @@ function FeaturedCard({ article, featured = false }) {
               </span>
             </div>
 
-            <h3
-              className={`mt-3 max-w-2xl font-heading font-extrabold leading-tight text-white transition group-hover:text-hmif-cyan ${
-                featured ? "text-2xl sm:text-3xl" : "text-xl"
-              }`}
-            >
+            <h3 className="mt-3 line-clamp-2 max-w-2xl font-heading text-2xl font-extrabold leading-tight text-white transition group-hover:text-hmif-cyan sm:text-3xl">
               {article.title}
             </h3>
 
@@ -85,6 +77,30 @@ function FeaturedCard({ article, featured = false }) {
               Baca selengkapnya <span aria-hidden="true">→</span>
             </span>
           </div>
+        </div>
+
+        <div className="p-5 sm:p-6 lg:hidden">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <Badge className="bg-hmif-surface font-bold text-hmif-teal">
+              {article.category_name}
+            </Badge>
+            <span className="text-slate-400">
+              {formatDate(article.published_at)}
+            </span>
+          </div>
+
+          <h3 className="mt-4 line-clamp-2 font-heading text-lg font-extrabold leading-snug text-hmif-navy transition group-hover:text-hmif-teal">
+            {article.title}
+          </h3>
+
+          <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">
+            {article.excerpt ||
+              "Baca informasi selengkapnya dalam artikel ini."}
+          </p>
+
+          <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-hmif-teal">
+            Baca selengkapnya <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
     </Card>
@@ -262,13 +278,13 @@ export default function PublicNewsPage() {
             </div>
 
             <div className="grid gap-5 lg:grid-cols-3">
-              {featuredArticles.map((article, index) => (
-                <FeaturedCard
-                  key={article.id}
-                  article={article}
-                  featured={index === 0}
-                />
-              ))}
+              {featuredArticles.map((article, index) =>
+                index === 0 ? (
+                  <FeaturedCard key={article.id} article={article} />
+                ) : (
+                  <NewsCard key={article.id} article={article} />
+                ),
+              )}
             </div>
           </div>
         )}
