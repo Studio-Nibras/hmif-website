@@ -1,3 +1,23 @@
+const { authenticateAdmin } = require("./auth.service");
+const { createActivityLog } = require("../activity-log/activityLog.service");
+
+async function recordAuthActivity({ admin, action }) {
+  try {
+    await createActivityLog({
+      adminId: admin.id,
+      action,
+      entityType: "admin",
+      entityId: admin.id,
+      metadata: {
+        email: admin.email,
+      },
+    });
+  } catch (error) {
+    // Kegagalan pencatatan log tidak boleh menggagalkan proses autentikasi.
+    console.error("Failed to record authentication activity:", error);
+  }
+}
+
 async function login(req, res, next) {
   try {
     const { email, password } = req.body || {};
@@ -52,3 +72,61 @@ async function login(req, res, next) {
     next(error);
   }
 }
+
+function getCurrentAdmin(req, res) {
+  if (!req.session?.admin) {
+    return res.status(401).json({
+      success: false,
+      message: "Not authenticated",
+    });
+  }
+
+  return res.json({
+    success: true,
+    admin: req.session.admin,
+  });
+}
+
+function logout(req, res, next) {
+  if (!req.session) {
+    res.clearCookie("hmif.sid");
+
+    return res.json({
+      success: true,
+      message: "Logout successful",
+    });
+  }
+
+  const admin = req.session.admin;
+
+  req.session.destroy(async (error) => {
+    if (error) {
+      return next(error);
+    }
+
+    res.clearCookie("hmif.sid", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+
+    if (admin) {
+      await recordAuthActivity({
+        admin,
+        action: "auth.logout",
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "Logout successful",
+    });
+  });
+}
+
+module.exports = {
+  login,
+  getCurrentAdmin,
+  logout,
+};
