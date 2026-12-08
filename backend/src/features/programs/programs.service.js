@@ -36,7 +36,7 @@ async function getPrograms(filters) {
     params,
   );
 
-  const [programs] = await pool.execute(
+  const [programs] = await pool.query(
     `SELECT
        p.id,
        p.division_id,
@@ -211,10 +211,9 @@ async function updateProgram(id, data) {
 }
 
 async function deleteProgram(id) {
-  const [result] = await pool.execute(
-    "DELETE FROM programs WHERE id = ?",
-    [id],
-  );
+  const [result] = await pool.execute("DELETE FROM programs WHERE id = ?", [
+    id,
+  ]);
 
   return result.affectedRows > 0;
 }

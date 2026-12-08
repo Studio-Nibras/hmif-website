@@ -1,4 +1,6 @@
-require("dotenv").config();
+require("dotenv").config({
+  path: process.env.ENV_FILE || ".env",
+});
 
 const express = require("express");
 const cors = require("cors");
@@ -70,8 +72,12 @@ app.use("/api/admin/activity-logs", activityLogRoutes);
 
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`HMIF API running at http://localhost:${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`HMIF API running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

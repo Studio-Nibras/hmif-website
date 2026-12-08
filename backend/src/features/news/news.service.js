@@ -98,7 +98,7 @@ async function getArticles(filters) {
     params,
   );
 
-  const [articles] = await pool.execute(
+  const [articles] = await pool.query(
     `SELECT
        a.id,
        a.category_id,

@@ -34,7 +34,9 @@ async function getActivityLogs({
   action = null,
   entityType = null,
 } = {}) {
-  const offset = (page - 1) * limit;
+  const safePage = Math.max(1, Math.trunc(Number(page) || 1));
+  const safeLimit = Math.max(1, Math.trunc(Number(limit) || 20));
+  const offset = (safePage - 1) * safeLimit;
 
   const conditions = [];
   const params = [];
@@ -53,7 +55,7 @@ async function getActivityLogs({
     ? `WHERE ${conditions.join(" AND ")}`
     : "";
 
-  const [rows] = await pool.execute(
+  const [rows] = await pool.query(
     `SELECT
        al.id,
        al.admin_id,
@@ -68,7 +70,7 @@ async function getActivityLogs({
      ${whereClause}
      ORDER BY al.created_at DESC, al.id DESC
      LIMIT ? OFFSET ?`,
-    [...params, limit, offset],
+    [...params, safeLimit, offset],
   );
 
   const [countRows] = await pool.execute(
@@ -78,13 +80,15 @@ async function getActivityLogs({
     params,
   );
 
+  const total = Number(countRows[0].total);
+
   return {
     data: rows,
     pagination: {
-      page,
-      limit,
-      total: countRows[0].total,
-      totalPages: Math.ceil(countRows[0].total / limit),
+      page: safePage,
+      limit: safeLimit,
+      total,
+      totalPages: Math.ceil(total / safeLimit),
     },
   };
 }

@@ -42,7 +42,7 @@ export default function NewsPage() {
     setNotice,
     formData,
     formOpen,
-    setFormOpen,
+    closeForm,
     deletingId,
     applySearch,
     changeFilter,
@@ -72,7 +72,8 @@ export default function NewsPage() {
               Manajemen berita
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-              Atur artikel, kategori, dan publikasi HMIF UNIBA dalam satu tempat.
+              Atur artikel, kategori, dan publikasi HMIF UNIBA dalam satu
+              tempat.
             </p>
           </div>
 
@@ -136,7 +137,9 @@ export default function NewsPage() {
                   {value}
                 </p>
               </div>
-              <span className={`grid size-10 place-items-center rounded-xl ${color}`}>
+              <span
+                className={`grid size-10 place-items-center rounded-xl ${color}`}
+              >
                 <Icon aria-hidden="true" className="size-[18px]" />
               </span>
             </div>
@@ -190,9 +193,7 @@ export default function NewsPage() {
 
             <Select
               value={status}
-              onChange={(event) =>
-                changeFilter(setStatus, event.target.value)
-              }
+              onChange={(event) => changeFilter(setStatus, event.target.value)}
               aria-label="Filter status"
               placeholder="Semua status"
               options={[
@@ -384,11 +385,21 @@ export default function NewsPage() {
 
           <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-500">
-              Menampilkan <span className="font-semibold text-slate-700">{articles.length}</span>{" "}
-              dari <span className="font-semibold text-slate-700">{pagination.total}</span> berita
+              Menampilkan{" "}
+              <span className="font-semibold text-slate-700">
+                {articles.length}
+              </span>{" "}
+              dari{" "}
+              <span className="font-semibold text-slate-700">
+                {pagination.total}
+              </span>{" "}
+              berita
             </p>
 
-            <nav aria-label="Navigasi halaman berita" className="flex items-center gap-2">
+            <nav
+              aria-label="Navigasi halaman berita"
+              className="flex items-center gap-2"
+            >
               <Button
                 type="button"
                 disabled={pagination.page <= 1 || loading}
@@ -430,10 +441,7 @@ export default function NewsPage() {
         <ArticleForm
           initialData={formData}
           categories={categories}
-          onClose={() => {
-            setFormOpen(false);
-            setFormData(null);
-          }}
+          onClose={closeForm}
           onSaved={handleSaved}
         />
       )}

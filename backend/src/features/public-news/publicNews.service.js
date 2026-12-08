@@ -25,12 +25,14 @@ async function getFeaturedIds() {
   return rows.map((row) => row.id);
 }
 
-async function getPublishedNews({ page, limit, category = null, excludeFeatured = false }) {
+async function getPublishedNews({
+  page,
+  limit,
+  category = null,
+  excludeFeatured = false,
+}) {
   const offset = (page - 1) * limit;
-  const conditions = [
-    "a.status = 'published'",
-    "a.published_at IS NOT NULL",
-  ];
+  const conditions = ["a.status = 'published'", "a.published_at IS NOT NULL"];
   const params = [];
 
   if (category) {
@@ -42,9 +44,7 @@ async function getPublishedNews({ page, limit, category = null, excludeFeatured 
     const featuredIds = await getFeaturedIds();
 
     if (featuredIds.length > 0) {
-      conditions.push(
-        `a.id NOT IN (${featuredIds.map(() => "?").join(", ")})`,
-      );
+      conditions.push(`a.id NOT IN (${featuredIds.map(() => "?").join(", ")})`);
       params.push(...featuredIds);
     }
   }
@@ -59,7 +59,7 @@ async function getPublishedNews({ page, limit, category = null, excludeFeatured 
     params,
   );
 
-  const [articles] = await pool.execute(
+  const [articles] = await pool.query(
     `SELECT ${ARTICLE_FIELDS}
      FROM news_articles a
      JOIN news_categories c ON c.id = a.category_id

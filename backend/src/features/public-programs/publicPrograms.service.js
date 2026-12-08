@@ -9,7 +9,7 @@ async function getPublishedPrograms({ page, limit }) {
      WHERE publication_status = 'published'`,
   );
 
-  const [programs] = await pool.execute(
+  const [programs] = await pool.query(
     `SELECT
        p.id,
        p.name,
@@ -99,7 +99,7 @@ async function getPublishedProgramBySlug(slug) {
 }
 
 async function getProgramDocumentation(limit = 6) {
-  const [articles] = await pool.execute(
+  const [articles] = await pool.query(
     `SELECT DISTINCT
        a.id,
        a.title,
