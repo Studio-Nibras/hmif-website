@@ -28,7 +28,7 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
 
-    getPublicNews(1, 3)
+    getPublicNews(1, 3, null, false, true)
       .then((result) => {
         if (!active) return;
 
@@ -99,7 +99,7 @@ export default function HomePage() {
         shortProfile={settings?.homepage?.short_profile}
       />
 
-      <ProgramsSection />
+      <ProgramsSection homepage />
 
       <NewsSection
         articles={articles}

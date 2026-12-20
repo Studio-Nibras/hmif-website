@@ -8,10 +8,12 @@ async function getPrograms(req, res, next) {
       20,
       Math.max(1, Number.parseInt(req.query.limit, 10) || 9),
     );
+    const homepage = req.query.homepage === "1";
 
     const result = await publicProgramsService.getPublishedPrograms({
       page,
       limit,
+      homepage,
     });
 
     return res.json({

@@ -5,6 +5,7 @@ export function getPublicNews(
   limit = 9,
   category = null,
   excludeFeatured = false,
+  homepage = false,
 ) {
   const params = new URLSearchParams({
     page: String(page),
@@ -17,6 +18,9 @@ export function getPublicNews(
 
   if (excludeFeatured) {
     params.set("exclude_featured", "1");
+  }
+  if (homepage) {
+    params.set("homepage", "1");
   }
 
   return apiRequest(`/news?${params.toString()}`);

@@ -181,6 +181,21 @@ async function uploadImage(req, res, next) {
   }
 }
 
+async function updateHomepage(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const showOnHomepage = req.body?.show_on_homepage;
+    if (!Number.isInteger(id) || typeof showOnHomepage !== "boolean") {
+      return res.status(400).json({ success: false, message: "Data tidak valid." });
+    }
+    const updated = await programsService.updateHomepage(id, showOnHomepage);
+    if (!updated) return res.status(404).json({ success: false, message: "Program tidak ditemukan." });
+    return res.json({ success: true, show_on_homepage: showOnHomepage });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getPrograms,
   getProgramById,
@@ -189,4 +204,5 @@ module.exports = {
   updateProgram,
   deleteProgram,
   uploadImage,
+  updateHomepage,
 };

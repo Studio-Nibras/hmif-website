@@ -30,6 +30,7 @@ async function getPublishedNews({
   limit,
   category = null,
   excludeFeatured = false,
+  homepage = false,
 }) {
   const offset = (page - 1) * limit;
   const conditions = ["a.status = 'published'", "a.published_at IS NOT NULL"];
@@ -38,6 +39,9 @@ async function getPublishedNews({
   if (category) {
     conditions.push("c.slug = ?");
     params.push(category);
+  }
+  if (homepage) {
+    conditions.push("a.show_on_homepage = 1");
   }
 
   if (excludeFeatured && !category) {

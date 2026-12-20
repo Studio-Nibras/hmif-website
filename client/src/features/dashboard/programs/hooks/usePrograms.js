@@ -187,6 +187,7 @@ export default function usePrograms() {
 
   return {
     programs,
+    setPrograms,
     divisions,
     pagination,
     searchInput,

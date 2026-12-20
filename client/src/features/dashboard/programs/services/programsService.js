@@ -53,3 +53,10 @@ export function deleteProgram(id) {
     method: "DELETE",
   });
 }
+
+export function updateProgramHomepage(id, showOnHomepage) {
+  return apiRequest(`/admin/programs/${id}/homepage`, {
+    method: "PATCH",
+    body: JSON.stringify({ show_on_homepage: showOnHomepage }),
+  });
+}

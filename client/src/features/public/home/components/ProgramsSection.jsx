@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getPublicPrograms } from "../../programs/programsService";
 
-export default function ProgramsSection() {
+export default function ProgramsSection({ homepage = false }) {
   const [programs, setPrograms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -11,7 +11,7 @@ export default function ProgramsSection() {
   useEffect(() => {
     let active = true;
 
-    getPublicPrograms(1, 3)
+    getPublicPrograms(1, 3, homepage)
       .then((result) => {
         if (!active) return;
         setPrograms(result.programs || []);
@@ -28,7 +28,7 @@ export default function ProgramsSection() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [homepage]);
 
   return (
     <section

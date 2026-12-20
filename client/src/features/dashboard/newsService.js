@@ -56,3 +56,10 @@ export function deleteNews(id) {
     method: "DELETE",
   });
 }
+
+export function updateNewsHomepage(id, showOnHomepage) {
+  return apiRequest(`/admin/news/${id}/homepage`, {
+    method: "PATCH",
+    body: JSON.stringify({ show_on_homepage: showOnHomepage }),
+  });
+}

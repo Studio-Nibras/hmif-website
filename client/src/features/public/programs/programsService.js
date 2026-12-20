@@ -1,7 +1,12 @@
 import { apiRequest } from "../../../services/api";
 
-export function getPublicPrograms(page = 1, limit = 9) {
-  return apiRequest(`/programs?page=${page}&limit=${limit}`);
+export function getPublicPrograms(page = 1, limit = 9, homepage = false) {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+  });
+  if (homepage) params.set("homepage", "1");
+  return apiRequest(`/programs?${params.toString()}`);
 }
 
 export function getPublicProgramBySlug(slug) {

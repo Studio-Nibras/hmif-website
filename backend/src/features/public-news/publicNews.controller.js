@@ -15,12 +15,14 @@ async function getNews(req, res, next) {
         : null;
 
     const excludeFeatured = req.query.exclude_featured === "1";
+    const homepage = req.query.homepage === "1";
 
     const { articles, total } = await publicNewsService.getPublishedNews({
       page,
       limit,
       category,
       excludeFeatured,
+      homepage,
     });
 
     res.json({

@@ -108,6 +108,7 @@ async function getArticles(filters) {
        a.excerpt,
        a.cover_image,
        a.status,
+       a.show_on_homepage,
        a.published_at,
        a.created_at,
        a.updated_at,
@@ -363,6 +364,14 @@ async function deleteArticle(id) {
   return result.affectedRows > 0;
 }
 
+async function updateHomepage(id, showOnHomepage) {
+  const [result] = await pool.execute(
+    `UPDATE news_articles SET show_on_homepage = ? WHERE id = ?`,
+    [showOnHomepage ? 1 : 0, id],
+  );
+  return result.affectedRows > 0;
+}
+
 module.exports = {
   getCategories,
   createCategory,
@@ -371,4 +380,5 @@ module.exports = {
   createArticle,
   updateArticle,
   deleteArticle,
+  updateHomepage,
 };

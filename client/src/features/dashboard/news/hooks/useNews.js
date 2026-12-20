@@ -240,6 +240,7 @@ export default function useNews() {
 
   return {
     articles,
+    setArticles,
     categories,
     pagination,
     searchInput,

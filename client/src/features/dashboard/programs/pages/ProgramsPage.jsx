@@ -18,12 +18,14 @@ import {
 
 import usePrograms from "../hooks/usePrograms";
 import { formatDateRange } from "../utils/programFormatters";
+import { updateProgramHomepage } from "../services/programsService";
 
 export default function ProgramsPage() {
   const [activeTab, setActiveTab] = useState("programs");
 
   const {
     programs,
+    setPrograms,
     divisions,
     pagination,
     searchInput,
@@ -51,6 +53,22 @@ export default function ProgramsPage() {
     openCreate,
     closeForm,
   } = usePrograms();
+
+  async function toggleHomepage(program) {
+    const nextValue = !program.show_on_homepage;
+    try {
+      await updateProgramHomepage(program.id, nextValue);
+      setPrograms((current) =>
+        current.map((item) =>
+          item.id === program.id
+            ? { ...item, show_on_homepage: nextValue ? 1 : 0 }
+            : item,
+        ),
+      );
+    } catch (err) {
+      setError(err.message || "Gagal memperbarui tampilan homepage.");
+    }
+  }
 
   return (
     <section>
@@ -231,6 +249,7 @@ export default function ProgramsPage() {
                     <th className="px-3 py-4 font-bold">Pelaksanaan</th>
                     <th className="px-3 py-4 font-bold">Publikasi</th>
                     <th className="px-3 py-4 font-bold">Periode</th>
+                    <th className="px-3 py-4 text-center font-bold">Homepage</th>
                     <th className="px-3 py-4 text-right font-bold">Aksi</th>
                   </tr>
                 </thead>
@@ -239,7 +258,7 @@ export default function ProgramsPage() {
                   {loading ? (
                     <tr>
                       <td
-                        colSpan="6"
+                        colSpan="8"
                         className="px-3 py-14 text-center text-sm text-slate-500"
                       >
                         <Loading
@@ -251,7 +270,7 @@ export default function ProgramsPage() {
                     </tr>
                   ) : programs.length === 0 ? (
                     <tr>
-                      <td colSpan="6" className="px-3 py-14 text-center">
+                      <td colSpan="8" className="px-3 py-14 text-center">
                         <p className="font-bold text-hmif-navy">
                           Belum ada program kerja
                         </p>
@@ -315,6 +334,16 @@ export default function ProgramsPage() {
                               program.end_date,
                             )}
                           </p>
+                        </td>
+
+                        <td className="px-3 py-4 text-center">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(program.show_on_homepage)}
+                            onChange={() => toggleHomepage(program)}
+                            aria-label={`Tampilkan ${program.name} di homepage`}
+                            className="size-4 accent-hmif-teal"
+                          />
                         </td>
 
                         <td className="px-3 py-4">

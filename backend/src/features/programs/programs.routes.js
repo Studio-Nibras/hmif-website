@@ -18,6 +18,7 @@ router.post(
 );
 
 router.get("/:id", programsController.getProgramById);
+router.patch("/:id/homepage", programsController.updateHomepage);
 router.post("/", programsController.createProgram);
 router.put("/:id", programsController.updateProgram);
 router.delete("/:id", programsController.deleteProgram);

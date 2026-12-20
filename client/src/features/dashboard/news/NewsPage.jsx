@@ -21,11 +21,13 @@ import CategoryForm from "./components/CategoryForm";
 import ArticleStatusBadge from "./components/ArticleStatusBadge";
 import useNews from "./hooks/useNews";
 import { formatDate } from "./utils/newsFormatters";
+import { updateNewsHomepage } from "../newsService";
 
 export default function NewsPage() {
   const [categoryFormOpen, setCategoryFormOpen] = useState(false);
   const {
     articles,
+    setArticles,
     categories,
     pagination,
     searchInput,
@@ -55,6 +57,22 @@ export default function NewsPage() {
   } = useNews();
 
   const hasActiveFilters = Boolean(search || status || categoryId);
+
+  async function toggleHomepage(article) {
+    const nextValue = !article.show_on_homepage;
+    try {
+      await updateNewsHomepage(article.id, nextValue);
+      setArticles((current) =>
+        current.map((item) =>
+          item.id === article.id
+            ? { ...item, show_on_homepage: nextValue ? 1 : 0 }
+            : item,
+        ),
+      );
+    } catch (err) {
+      setError(err.message || "Gagal memperbarui tampilan homepage.");
+    }
+  }
 
   return (
     <section className="space-y-6">
@@ -260,6 +278,9 @@ export default function NewsPage() {
                   <th scope="col" className="px-4 py-3.5 font-bold">
                     Status
                   </th>
+                  <th scope="col" className="px-4 py-3.5 text-center font-bold">
+                    Homepage
+                  </th>
                   <th scope="col" className="px-4 py-3.5 font-bold">
                     Tanggal
                   </th>
@@ -272,7 +293,7 @@ export default function NewsPage() {
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-16 text-center">
+                    <td colSpan={6} className="px-4 py-16 text-center">
                       <Loading
                         size="sm"
                         label="Memuat berita..."
@@ -282,7 +303,7 @@ export default function NewsPage() {
                   </tr>
                 ) : articles.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-16 text-center">
+                    <td colSpan={6} className="px-4 py-16 text-center">
                       <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-50 text-slate-400">
                         {hasActiveFilters ? (
                           <Filter aria-hidden="true" className="size-5" />
@@ -344,6 +365,16 @@ export default function NewsPage() {
 
                       <td className="px-4 py-4">
                         <ArticleStatusBadge status={article.status} />
+                      </td>
+
+                      <td className="px-4 py-4 text-center">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(article.show_on_homepage)}
+                          onChange={() => toggleHomepage(article)}
+                          aria-label={`Tampilkan ${article.title} di homepage`}
+                          className="size-4 accent-hmif-teal"
+                        />
                       </td>
 
                       <td className="whitespace-nowrap px-4 py-4 text-xs text-slate-500">

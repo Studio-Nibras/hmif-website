@@ -1,12 +1,14 @@
 const pool = require("../../config/database");
 
-async function getPublishedPrograms({ page, limit }) {
+async function getPublishedPrograms({ page, limit, homepage = false }) {
   const offset = (page - 1) * limit;
+  const homepageCondition = homepage ? "AND p.show_on_homepage = 1" : "";
 
   const [countRows] = await pool.execute(
     `SELECT COUNT(*) AS total
-     FROM programs
-     WHERE publication_status = 'published'`,
+     FROM programs p
+     WHERE publication_status = 'published'
+     ${homepageCondition}`,
   );
 
   const [programs] = await pool.query(
@@ -25,6 +27,7 @@ async function getPublishedPrograms({ page, limit }) {
      FROM programs p
      LEFT JOIN organization_divisions d ON d.id = p.division_id
      WHERE p.publication_status = 'published'
+     ${homepage ? "AND p.show_on_homepage = 1" : ""}
      ORDER BY p.display_order ASC, p.created_at DESC
      LIMIT ? OFFSET ?`,
     [limit, offset],

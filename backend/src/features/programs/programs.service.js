@@ -50,6 +50,7 @@ async function getPrograms(filters) {
        p.end_date,
        p.status,
        p.publication_status,
+       p.show_on_homepage,
        p.cover_image,
        p.display_order,
        p.created_at,
@@ -218,6 +219,14 @@ async function deleteProgram(id) {
   return result.affectedRows > 0;
 }
 
+async function updateHomepage(id, showOnHomepage) {
+  const [result] = await pool.execute(
+    `UPDATE programs SET show_on_homepage = ? WHERE id = ?`,
+    [showOnHomepage ? 1 : 0, id],
+  );
+  return result.affectedRows > 0;
+}
+
 module.exports = {
   getPrograms,
   getProgramById,
@@ -225,4 +234,5 @@ module.exports = {
   createProgram,
   updateProgram,
   deleteProgram,
+  updateHomepage,
 };
