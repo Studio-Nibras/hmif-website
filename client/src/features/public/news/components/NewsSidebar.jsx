@@ -8,36 +8,30 @@ export default function NewsSidebar({ article }) {
   const programs = article.programs || [];
 
   return (
-    <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-      <Card className="rounded-2xl border-slate-200/80 p-5">
-        <h2 className="font-heading text-base font-extrabold text-hmif-navy">
-          Bagikan berita
-        </h2>
+    <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <Card className="rounded-2xl border-slate-200/80 p-4">
+        {article.category_name && (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                Topik
+              </p>
+              <p className="mt-1 truncate text-sm font-bold text-hmif-navy">
+                {article.category_name}
+              </p>
+            </div>
+          </div>
+        )}
 
-        <p className="mt-1 text-xs leading-5 text-slate-500">
-          Bagikan informasi ini kepada teman dan komunitasmu.
-        </p>
-
-        <div className="mt-4">
-          <ShareArticleButton title={article.title} />
+        <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+          <p className="text-xs font-bold text-slate-500">Bagikan Berita</p>
+          <ShareArticleButton />
         </div>
       </Card>
 
-      {article.category_name && (
-        <Card className="rounded-2xl border-slate-200/80 p-5">
-          <h2 className="font-heading text-base font-extrabold text-hmif-navy">
-            Topik berita
-          </h2>
-
-          <span className="mt-4 inline-flex rounded-full bg-hmif-surface px-4 py-2 text-xs font-bold text-hmif-teal">
-            {article.category_name}
-          </span>
-        </Card>
-      )}
-
       {relatedArticles.length > 0 && (
-        <Card className="rounded-2xl border-slate-200/80 p-5">
-          <div className="mb-5 flex items-center justify-between">
+        <Card className="rounded-2xl border-slate-200/80 p-4">
+          <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-base font-extrabold text-hmif-navy">
               Berita terkait
             </h2>
@@ -47,7 +41,7 @@ export default function NewsSidebar({ article }) {
             </span>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {relatedArticles.map((relatedArticle) => (
               <RelatedNewsCard
                 key={relatedArticle.id}
@@ -66,12 +60,12 @@ export default function NewsSidebar({ article }) {
       )}
 
       {programs.length > 0 && (
-        <Card className="rounded-2xl border-slate-200/80 p-5">
-          <h2 className="mb-5 font-heading text-base font-extrabold text-hmif-navy">
+        <Card className="rounded-2xl border-slate-200/80 p-4">
+          <h2 className="mb-4 font-heading text-base font-extrabold text-hmif-navy">
             Program terkait
           </h2>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {programs.map((program) => (
               <RelatedProgramCard key={program.id} program={program} />
             ))}
